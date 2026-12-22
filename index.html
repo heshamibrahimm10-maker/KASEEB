@@ -198,6 +198,12 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;a
 
 /* login and desk */
 .gate{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:radial-gradient(120% 90% at 80% 0%,#fbf1d9 0%,#fff 60%)}
+[hidden]{display:none!important}
+.toasts{position:fixed;z-index:90;top:84px;inset-inline-end:16px;display:grid;gap:10px;width:min(370px,calc(100vw - 32px));pointer-events:none}
+.toast{pointer-events:auto;cursor:pointer;direction:rtl;text-align:right;background:#0d1220;color:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 20px 40px -18px rgba(0,0,0,.5);display:grid;gap:4px;font:14px/1.5 'IBM Plex Sans Arabic',sans-serif;border-inline-start:5px solid var(--gold2);animation:tin .35s ease}
+.toast b{font-size:15px}.toast.buy{border-inline-start-color:#1fbf75}.toast.sell{border-inline-start-color:#ff5a5f}.toast.exit{border-inline-start-color:#ff5a5f;background:#5a0f14}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}}
+.alertbtn{align-self:flex-end;white-space:nowrap}.alertbtn.on{background:#e8f6ef;color:var(--up)}
 .gate[hidden]{display:none}
 .gatebox{width:min(400px,100%);display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:28px;padding:34px 28px;box-shadow:0 40px 80px -40px rgba(80,58,14,.5),0 0 0 1px rgba(231,220,196,.8)}
 .glogo{width:58px;height:58px;margin-bottom:8px}
@@ -352,7 +358,6 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;a
  <div id="newsbar" dir="rtl" role="region" aria-label="Breaking news"><div class="tag"><i></i>عاجل</div><div id="marq"><div class="track" id="track"></div></div></div>
 </header>
 
-<div class="tape" id="tape"></div>
 
 <main id="top">
 <section class="hero" id="prices">
@@ -369,16 +374,13 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;a
    <div class="q" id="goldCard">
     <div class="qh"><span class="sym">Gold</span><span id="goldSym">XAU / USD</span><span class="live" style="margin-inline-start:auto"><i class="dot"></i>Live</span></div>
     <div class="big" id="goldPx">—</div>
-    <div class="meta"><span>World spot · every second</span><span>Updated <b class="num" id="goldAge">—</b></span></div>
-    <div class="tvl"><span id="goldSrc">Vantage</span> XAU/USD · TradingView</div>
-    <div class="tvbox" id="goldQuote"></div>
+    <div class="meta"><span>Live · every second</span><span>Updated <b class="num" id="goldAge">—</b></span></div>
+    <span id="goldSrc" hidden></span>
    </div>
    <div class="q" id="eurCard">
     <div class="qh"><span class="sym">Euro</span><span>EUR / USD</span><span class="live" style="margin-inline-start:auto"><i class="dot"></i>Live</span></div>
     <div class="big" id="eurPx">—</div>
-    <div class="meta"><span>Binance book · every second</span><span>Updated <b class="num" id="eurAge">—</b></span></div>
-    <div class="tvl">EUR/USD market rate · TradingView</div>
-    <div class="tvbox" id="eurQuote"></div>
+    <div class="meta"><span>Live · every second</span><span>Updated <b class="num" id="eurAge">—</b></span></div>
    </div>
   </div>
  </div>
@@ -386,9 +388,8 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;a
 
 <section class="band desk" id="signals">
  <div class="wrap ar" dir="rtl">
-  <div class="sh"><div><div class="eyebrow">Signals</div><h2>التوصيات دلوقتي</h2><p>اعمل إيه، تدخل بكام، وتقفل فين. بتتحدث مع كل حركة سعر.</p></div></div>
-  <div class="scards"><article class="scard" id="sc-gold"></article><article class="scard" id="sc-btc"></article><article class="scard" id="sc-eur"></article></div>
-  <p class="disc">كل توصية بتتبني على 3 قرايات مع بعض: قراية السعر (فريم 15 دقيقة والساعة والزخم)، قراية السوق (فريم 4 ساعات، حركة الدولار، الدعم والمقاومة، والجلسة)، وقراية الأخبار العالمية في آخر 6 ساعات. لو واحدة منهم ضد الصفقة، التوصية بتستنى. ده تحليل أوتوماتيك بقواعد ثابتة. مش ضمان ربح: خاطر بـ 1 لـ 2% بس من حسابك في الصفقة. سعر الدهب بيتحدث كل ثانية من دفتر أوامر PAXG على Binance، ومظبوط على السعر العالمي (سبوت) أول ما يتحدث، وممكن يفرق دولار أو اتنين عن Vantage. سعر اليورو من Binance (EUR/USDT مقسوم على USDC/USDT)، وممكن يفرق نقطة أو اتنين عن Vantage.</p>
+  <div class="sh"><div><div class="eyebrow">Signals</div><h2>التوصيات دلوقتي</h2><p>اعمل إيه، تدخل بكام، وتقفل فين. بتتحدث مع كل حركة سعر.</p></div><button type="button" class="btn gold alertbtn" id="alertBtn">فعّل التنبيهات</button></div>
+  <div class="scards"><article class="scard" id="sc-gold"></article><article class="scard" id="sc-eur"></article><article class="scard" id="sc-btc"></article><article class="scard" id="sc-eth"></article></div>
  </div>
 </section>
 <section class="band" id="mysignals">
@@ -494,6 +495,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;a
 
 </main>
 
+<div class="toasts" id="toasts" aria-live="polite"></div>
 <div class="instbar ar" id="instBar" dir="rtl" hidden><svg><use href="#logo"/></svg><p>نزّل KASEEB كتطبيق على موبايلك<small id="iosHint">على الآيفون: اضغط زرار المشاركة، وبعدين "إضافة إلى الشاشة الرئيسية".</small></p><a class="btn gold" id="install" href="#">نزّل</a><button type="button" class="x" id="instX" aria-label="اقفل">×</button></div>
 <footer><div class="wrap row"><span><b style="color:var(--ink);font-family:'Bodoni Moda',serif;letter-spacing:.18em">KASEEB</b> © <span class="num" id="yr"></span></span><span>For education and information only, not financial advice. Trading carries high risk.</span></div></footer>
 
@@ -559,12 +561,6 @@ function tv(el, name, cfg) {
 }
 const base = {locale: 'en', colorTheme: 'light', isTransparent: true};
 const ar = {locale: 'ar_AE'}; // news and recommendations in Arabic
-tv('tape', 'ticker-tape', {...base, symbols: [
-  {proName: GOLD, title: 'Gold'}, {proName: 'BINANCE:BTCUSDT', title: 'Bitcoin'}, {proName: 'FX:EURUSD', title: 'EUR/USD'},
-  {proName: 'OANDA:XAGUSD', title: 'Silver'}, {proName: 'BINANCE:ETHUSDT', title: 'Ethereum'},
-  {proName: 'FX:GBPUSD', title: 'GBP/USD'}, {proName: 'FX:USDJPY', title: 'USD/JPY'}], showSymbolLogo: true, displayMode: 'adaptive'});
-tv('eurQuote', 'mini-symbol-overview', {...base, symbol: 'FX:EURUSD', autosize: true, dateRange: '1D', chartOnly: false, noTimeScale: true, trendLineColor: '#1f4fa8', underLineColor: 'rgba(31,79,168,.15)', underLineBottomColor: 'rgba(31,79,168,0)'});
-tv('goldQuote', 'mini-symbol-overview', {...base, symbol: GOLD, autosize: true, dateRange: '1D', chartOnly: false, noTimeScale: true, trendLineColor: '#b8862b', underLineColor: 'rgba(243,213,138,.35)', underLineBottomColor: 'rgba(243,213,138,0)'});
 const ta = (id, h) => tv(id, 'technical-analysis', {...base, ...ar, symbol: GOLD, interval: '15m', width: '100%', height: h, showIntervalTabs: true, displayMode: 'single'});
 ta('goldTA', 440); ta('goldTA2', 420);
 tv('calendar', 'events', {...base, ...ar, width: '100%', height: '100%', importanceFilter: '0,1', countryFilter: 'us,eu,cn,gb,jp'});
@@ -612,9 +608,9 @@ function setTicker(items) { // fed by the news screen (section 12)
 
 /* 5. Bitcoin live feed (Binance) */
 const REST = ['https://data-api.binance.vision', 'https://api.binance.com'];
-const STREAMS = 'btcusdt@trade/btcusdt@ticker/paxgusdt@bookTicker/eurusdt@bookTicker/usdcusdt@bookTicker';
+const STREAMS = 'btcusdt@trade/btcusdt@ticker/ethusdt@trade/paxgusdt@bookTicker/eurusdt@bookTicker/usdcusdt@bookTicker';
 const WSS = ['wss://data-stream.binance.vision/stream?streams=' + STREAMS, 'wss://stream.binance.com:9443/stream?streams=' + STREAMS];
-const BOOK = {};   // live mid prices from the order book: PAXGUSDT, EURUSDT, USDCUSDT
+const BOOK = {}, ETH = {px: null, t: 0};   // live mid prices from the order book: PAXGUSDT, EURUSDT, USDCUSDT
 const st = {px: null, prev: null, open24: null, chgPct: null, lastT: 0, lat: null, spark: []};
 async function api(path) {
   for (const b of REST) { try { const r = await fetch(b + path); if (r.ok) return await r.json(); } catch (e) {} }
@@ -627,7 +623,8 @@ function connect() {
   ws.onopen = () => { opened = true; clearInterval(pollT); pollT = null; };
   ws.onmessage = ev => {
     const m = JSON.parse(ev.data), d = m.data || m;
-    if (d.e === 'trade') tick(+d.p, d.T);
+    if (d.e === 'trade' && d.s === 'ETHUSDT') { ETH.px = +d.p; ETH.t = Date.now(); }
+    else if (d.e === 'trade') tick(+d.p, d.T);
     else if (d.e === '24hrTicker') { st.open24 = +d.o; st.chgPct = +d.P; }
     else if (d.s && d.b && d.a) bookTick(d.s, (+d.b + +d.a) / 2);
   };
@@ -985,7 +982,10 @@ async function loadNews() {
     const hot = /^عاجل/.test(t) || tags.some(x => x !== 'geo');
     map.set(u, {u, raw: t, t: t.replace(/^عاجل\s*:\s*/, ''), urgent: /^عاجل/.test(t), at: nTime(it.pubDate), tags, hot, tagT: (TAGS.find(x => tags.includes(x[0])) || [0, 'Investing'])[1]});
   }
+  const isFirst = !NEWS.length;
   NEWS = [...map.values()].sort((a, b) => b.at - a.at).slice(0, 90);
+  if (!isFirst) NEWS.filter(n => !newsSeen.has(n.u) && (n.urgent || n.tags.some(x => x === 'gold' || x === 'usd' || x === 'eur' || x === 'crypto')) && Date.now() - n.at < 45 * 60000).slice(0, 2)
+    .forEach(n => alertMe('خبر مهم · ' + n.tagT, n.t, 'news', 'news-' + n.u));
   if (!NEWS.length) { $('nUpd').textContent = 'مش قادر أجيب الأخبار دلوقتي، بجرب تاني'; $('nsbody').hidden = false; $('nlist').hidden = true; showNews('all'); return; }
   $('nlist').hidden = false; $('nsbody').hidden = true;
   $('nUpd').textContent = 'آخر تحديث ' + cairoHM(Date.now()) + ' · Investing.com';
@@ -1036,7 +1036,8 @@ async function bookPoll() {   // safety net: if the stream is quiet for a second
   try { const j = await api('/api/v3/ticker/bookTicker?symbols=' + encodeURIComponent(JSON.stringify(need))); for (const x of j) bookTick(x.symbol, (+x.bidPrice + +x.askPrice) / 2); } catch (e) {}
 }
 const goldOff = () => G.off != null && Date.now() - G.t < 120000 ? G.off : null;
-bookPoll(); setInterval(bookPoll, 1000); setTimeout(goldSpot, 600); setInterval(goldSpot, 3000);
+bookPoll(); setInterval(bookPoll, 1000);
+setInterval(async () => { if (Date.now() - ETH.t < 1500) return; try { const j = await api('/api/v3/ticker/price?symbol=ETHUSDT'); ETH.px = +j.price; ETH.t = Date.now(); } catch (e) {} }, 1000); setTimeout(goldSpot, 600); setInterval(goldSpot, 3000);
 const ageTxt = t => { if (!t) return '—'; const a = (Date.now() - t) / 1000; return a < 1 ? 'now' : a.toFixed(0) + 's ago'; };
 let lastG = null, lastE = null;
 setInterval(() => {
@@ -1049,16 +1050,17 @@ setInterval(() => {
 const SA = {
   gold: {ar: 'الدهب', pair: 'XAU/USD', sym: 'PAXGUSDT', d: 2, px: () => (Date.now() - G.liveT < 15000 ? G.live : null), off: goldOff, open: () => sessions().fxOpen},
   btc: {ar: 'البيتكوين', pair: 'BTC/USD', sym: 'BTCUSDT', d: 0, px: () => st.px, off: () => 0, open: () => true},
+  eth: {ar: 'الإيثريوم', pair: 'ETH/USD', sym: 'ETHUSDT', d: 2, px: () => (Date.now() - ETH.t < 15000 ? ETH.px : null), off: () => 0, open: () => true},
   eur: {ar: 'اليورو', pair: 'EUR/USD', sym: 'EURUSDT', d: 5, px: () => (Date.now() - E.liveT < 15000 ? E.live : null), off: () => (E.k ? 0 : null), scale: () => E.k, open: () => sessions().fxOpen}
 };
-const SK = {gold: {}, btc: {}, eur: {}};
+const SK = {gold: {}, btc: {}, eur: {}, eth: {}};
 async function loadSK(key) {
   const a = SA[key];
   for (const tf of ['5m', '15m', '1h', '4h']) {
     try { const j = await api('/api/v3/klines?symbol=' + a.sym + '&interval=' + tf + '&limit=' + (tf === '1h' ? 300 : 200)); SK[key][tf] = j.map(x => ({t: x[0], o: +x[1], h: +x[2], l: +x[3], c: +x[4], ct: x[6]})); } catch (e) {}
   }
 }
-function loadSigData() { loadSK('gold'); loadSK('btc'); loadSK('eur'); loadUsd(); }
+function loadSigData() { loadSK('gold'); loadSK('btc'); loadSK('eur'); loadSK('eth'); loadUsd(); }
 const USDK = {h1: null};
 async function loadUsd() { // EUR/USD 1h as the live dollar gauge: euro up = dollar weak
   try { const j = await api('/api/v3/klines?symbol=EURUSDT&interval=1h&limit=120'); USDK.h1 = j.map(x => ({c: +x[4], ct: x[6]})).filter(c => c.ct < Date.now()); } catch (e) {}
@@ -1070,7 +1072,7 @@ const ld = key => { try { return JSON.parse(localStorage.getItem('kz_sig_' + key
 const sv = (key, v) => { try { localStorage.setItem('kz_sig_' + key, JSON.stringify(v)); } catch (e) {} };
 const lh = key => { try { return JSON.parse(localStorage.getItem('kz_hist_' + key)) || []; } catch (e) { return []; } };
 const pushH = (key, h) => { const a = [h, ...lh(key)].slice(0, 6); try { localStorage.setItem('kz_hist_' + key, JSON.stringify(a)); } catch (e) {} };
-const SIGS = {gold: ld('gold'), btc: ld('btc'), eur: ld('eur')}, VIEW = {gold: null, btc: null, eur: null};
+const SIGS = {gold: ld('gold'), btc: ld('btc'), eur: ld('eur'), eth: ld('eth')}, VIEW = {gold: null, btc: null, eur: null, eth: null};
 /* 14b. Expert readings: price, market (4h trend, dollar, levels, session) and news */
 const nz = t => String(t).replace(/[إأآ]/g, 'ا').replace(/ة\b/g, 'ه');
 const RX = {
@@ -1079,6 +1081,7 @@ const RX = {
   gold: /ذهب|المعدن الاصفر|المعادن النفيس/, btc: /بيتكوين|بتكوين|العملات المشفر|الكريبتو/,
   usd: /الدولار الامريكي|مؤشر الدولار|الدولار(?! الكندي| الاسترالي| النيوزيلندي)|عوائد|السندات|الخزانه/,
   fx: /^(اليورو|الجنيه الاسترليني|الاسترليني|الين|الدولار الكندي|الدولار الاسترالي|الفرنك)/,
+  eth: /ايثريوم|ايثيريوم|الايثر|ethereum|eth\b/i,
   eur: /اليورو|المركزي الاوروبي|لاغارد|منطقه اليورو/, fed: /الفيدرالي|الفدرالي|الامريكي|الاميركي|باول/,
   hike: /رفع (اسعار )?الفائده|تشديد/, cut: /خفض (اسعار )?الفائده|تيسير/,
   geo: /حرب|هجوم|استهداف|تصعيد|صواريخ|ضربه|توتر|غزو/,
@@ -1105,7 +1108,8 @@ function newsRead(key) { // headlines of the last 6 hours, newer ones count more
       if (RX.eur.test(t)) w = hdir(t, RX.eur); else if (RX.usd.test(t)) w = -hdir(t, RX.usd);
       if (RX.hike.test(t) || RX.cut.test(t)) { const sg = RX.hike.test(t) ? 1 : -1; if (RX.eur.test(t)) w += 0.7 * sg; else if (RX.fed.test(t)) w -= 0.7 * sg; }
     } else {
-      if (RX.btc.test(t)) { w = hdir(t, RX.btc); if (RX.out.test(t)) w -= 0.7; if (RX.in.test(t)) w += 0.7; if (RX.hack.test(t)) w -= 1; }
+      const sj = key === 'eth' ? RX.eth : RX.btc;
+      if (sj.test(t)) { w = hdir(t, sj); if (RX.out.test(t)) w -= 0.7; if (RX.in.test(t)) w += 0.7; if (RX.hack.test(t)) w -= 1; }
       else if (RX.usd.test(t)) w = -0.5 * hdir(t, RX.usd);
       if (RX.hike.test(t)) w -= 0.5; if (RX.cut.test(t)) w += 0.5;
     }
@@ -1117,7 +1121,7 @@ function newsRead(key) { // headlines of the last 6 hours, newer ones count more
   }
   sc = Math.max(-3, Math.min(3, sc));
   const bias = sc >= 1 ? 'bull' : sc <= -1 ? 'bear' : 'neu';
-  const nm = SA[key].ar, ll = 'لل' + nm.slice(2);
+  const nm = SA[key].ar, ll = 'لل' + nm.slice(2).replace(/^إ/, 'إ');
   let txt = !n ? 'مفيش أخبار مؤثرة على ' + nm + ' في آخر 6 ساعات.' : bias === 'neu' ? 'الأخبار متعادلة ' + ll + ' دلوقتي.' : (bias === 'bull' ? 'إيجابية ' : 'سلبية ') + ll + ': «' + (top.t.length > 80 ? top.t.slice(0, 78) + '…' : top.t) + '»';
   if (wait) txt += ' · السوق مستني بيانات مهمة، خلي بالك من الحركة المفاجئة.';
   return {sc, bias, txt};
@@ -1150,6 +1154,8 @@ function closeSig(key, why, px) {
   const s = SIGS[key]; if (!s) return;
   const pl = (s.side === 'buy' ? px - s.entry : s.entry - px);
   pushH(key, {side: s.side, entry: s.entry, out: px, pl, why, t: Date.now()});
+  const a = SA[key], amt = key === 'eur' ? (pl >= 0 ? '+' : '') + (pl * 10000).toFixed(1) + ' نقطة' : (pl >= 0 ? '+' : '') + fmt(pl, a.d) + '$';
+  alertMe(a.ar + (pl > 0 ? ': الصفقة كسبت' : pl < 0 ? ': الصفقة خسرت' : ': الصفقة اتقفلت على الدخول'), why + ' · ' + amt, pl > 0 ? 'buy' : pl < 0 ? 'sell' : '', 'res-' + key);
   SIGS[key] = null; sv(key, null);
 }
 function evalSig(key) {
@@ -1186,14 +1192,14 @@ function evalSig(key) {
     const hitSL = up ? px <= s.sl : px >= s.sl, hitT2 = up ? px >= s.tp2 : px <= s.tp2, hitT1 = up ? px >= s.tp1 : px <= s.tp1;
     if (hitT2) closeSig(key, 'ضربت الهدف التاني', s.tp2);
     else if (hitSL) closeSig(key, s.be ? 'اتقفلت على الدخول بعد الهدف الأول' : 'ضربت وقف الخسارة', s.sl);
-    else if (hitT1 && !s.be) { s.be = true; s.sl = s.entry; s.tp1hit = Date.now(); sv(key, s); }
+    else if (hitT1 && !s.be) { s.be = true; s.sl = s.entry; s.tp1hit = Date.now(); sv(key, s); alertMe(a.ar + ': الهدف الأول اتضرب', 'خد جزء من الربح. الوقف بقى على سعر الدخول ' + f(s.entry, a.d) + '.', 'buy', 'tp1-' + key); }
     else if (s.lastBar !== barT) { // a 15m candle closed: check for a turn against the trade
       s.lastBar = barT; sv(key, s);
       const c5 = k5.map(c => c.c), e20 = ema(c5, 20).at(-1), m12 = ema(c5, 12), m26 = ema(c5, 26), mac = m12.map((x, i) => x - m26[i]), hist = mac.at(-1) - ema(mac, 9).at(-1);
       const turned = up ? (k5.at(-1).c < e20 && hist < 0 && c15.sc <= 0) : (k5.at(-1).c > e20 && hist > 0 && c15.sc >= 0);
       if ((up && prule === 'sell') || (!up && prule === 'buy')) { closeSig(key, 'الاتجاه اتعكس', px); s = null; }
-      else if (turned) { s.exit = {t: Date.now(), px, why: 'الزخم على فريم 5 دقايق اتعكس ضد الصفقة.'}; sv(key, s); }
-      else if (up ? N.sc <= -2 : N.sc >= 2) { s.exit = {t: Date.now(), px, why: 'الأخبار قلبت ضد الصفقة: ' + N.txt}; sv(key, s); }
+      else if (turned) { s.exit = {t: Date.now(), px, why: 'الزخم على فريم 5 دقايق اتعكس ضد الصفقة.'}; sv(key, s); alertMe('اقفل ' + a.ar + ' دلوقتي', 'السوق بيقلب: ' + s.exit.why, 'exit', 'exit-' + key); }
+      else if (up ? N.sc <= -2 : N.sc >= 2) { s.exit = {t: Date.now(), px, why: 'الأخبار قلبت ضد الصفقة: ' + N.txt}; sv(key, s); alertMe('اقفل ' + a.ar + ' دلوقتي', s.exit.why, 'exit', 'exit-' + key); }
     }
     s = SIGS[key];
     if (s && s.exit && Date.now() - s.exit.t > 15 * 60000) { closeSig(key, 'اتقفلت لأن السوق قلب', s.exit.px); s = null; }
@@ -1206,6 +1212,7 @@ function evalSig(key) {
     if (!up && M.sup < e - 1.2 * d && M.sup > tp2) tp2 = M.sup + 0.1 * A;
     s = {side: rule, entry: e, sl: up ? e - d : e + d, tp1: up ? e + d : e - d, tp2, t: Date.now(), bar: barT, lastBar: barT, why: c15.why.slice(0, 3), h1: c1.bias, conf: confOf(rule, key, M, N)};
     SIGS[key] = s; sv(key, s); try { localStorage.setItem('kz_used_' + key, String(barT)); } catch (e) {}
+    alertMe('توصية جديدة: ' + (up ? 'شراء ' : 'بيع ') + a.ar + ' دلوقتي', 'ادخل قرب ' + f(e, a.d) + ' · الوقف ' + f(s.sl, a.d) + ' · الهدف ' + f(s.tp1, a.d) + ' ثم ' + f(s.tp2, a.d), rule, 'sig-' + key);
   }
   const hi = Math.max(...k15.slice(-8).map(c => c.h)), lo = Math.min(...k15.slice(-8).map(c => c.l));
   Object.assign(v, {state: s ? (s.exit ? 'exit' : s.side) : (mkt ? 'wait' : 'closed'), s, A, c15, c1, hi, lo, rule, prule, block, M, N});
@@ -1251,8 +1258,51 @@ function renderSig(key) {
     readsH(v, d) +
     '<div class="sfoot"><span>اتطلعت ' + cairoHM(s.t) + ' · فريم 15 دقيقة</span>' + (s.conf ? '<span>ثقة الإشارة: ' + s.conf + '</span>' : '') + '</div>' + histH;
 }
-function sigLoop() { for (const k of ['gold', 'btc', 'eur']) { try { evalSig(k); renderSig(k); } catch (e) {} } }
+function sigLoop() { for (const k of ['gold', 'eur', 'btc', 'eth']) { try { evalSig(k); renderSig(k); } catch (e) {} } }
 setInterval(sigLoop, 1000);
+
+/* 15. Alerts: in-app banner + sound + phone notification (signals, close now, trade result, big news) */
+const AL = {on: (() => { try { return localStorage.getItem('kz_alerts') === '1'; } catch (e) { return false; } })(), ctx: null};
+function beep() {
+  try {
+    const c = AL.ctx || (AL.ctx = new (window.AudioContext || window.webkitAudioContext)());
+    const o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
+    o.frequency.value = 880; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + 0.55);
+  } catch (e) {}
+}
+function toast(title, body, tone) {
+  const box = $('toasts'), d = document.createElement('div');
+  d.className = 'toast ' + (tone || ''); d.innerHTML = '<b>' + esc(title) + '</b><span>' + esc(body) + '</span>';
+  d.onclick = () => d.remove(); box.prepend(d); setTimeout(() => d.remove(), 25000);
+  while (box.children.length > 4) box.lastChild.remove();
+}
+async function alertMe(title, body, tone, tag) {
+  toast(title, body, tone); beep();
+  try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
+  if (!AL.on || !('Notification' in window) || Notification.permission !== 'granted') return;
+  const opt = {body, tag: tag || title, icon: 'icon-192.png', badge: 'icon-192.png', renotify: true, data: {hash: '#signals'}};
+  try { const r = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (r) { await r.showNotification(title, opt); return; } } catch (e) {}
+  try { new Notification(title, opt); } catch (e) {}
+}
+function paintAlertBtn() {
+  const on = AL.on && 'Notification' in window && Notification.permission === 'granted';
+  $('alertBtn').textContent = on ? 'التنبيهات شغالة' : 'فعّل التنبيهات';
+  $('alertBtn').classList.toggle('on', on);
+}
+$('alertBtn').onclick = async () => {
+  beep();   // unlocks sound on phones
+  if (!('Notification' in window)) {
+    toast('التنبيهات', isIOS ? 'على الآيفون: ضيف KASEEB للشاشة الرئيسية (Share ثم Add to Home Screen)، وافتحه من الأيقونة، ودوس فعّل التنبيهات تاني.' : 'المتصفح ده مش بيدعم تنبيهات الموبايل. هتفضل التنبيهات تظهر جوه الصفحة بصوت.', 'news');
+    return;
+  }
+  const p = await Notification.requestPermission();
+  AL.on = p === 'granted'; try { localStorage.setItem('kz_alerts', AL.on ? '1' : '0'); } catch (e) {}
+  paintAlertBtn();
+  if (AL.on) alertMe('التنبيهات اتفعلت', 'هيجيلك تنبيه مع كل توصية جديدة، ووقت ما لازم تقفل، ونتيجة كل صفقة، والأخبار المهمة.', 'buy', 'kz-on');
+  else toast('التنبيهات مقفولة', 'اسمح بالتنبيهات للموقع ده من إعدادات المتصفح، وبعدين دوس الزرار تاني.', 'sell');
+};
+paintAlertBtn();
 
 connect();
 loadAll();
