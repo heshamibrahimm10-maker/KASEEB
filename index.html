@@ -443,8 +443,8 @@ window.KASEEB_CONFIG = {
 
   // Login (Supabase). Paste the two values from Supabase > Project Settings > API.
   // Both are safe to publish: what each user can see or change is enforced by Supabase itself.
-  SUPABASE_URL: '',        // e.g. 'https://abcdxyz.supabase.co'
-  SUPABASE_ANON_KEY: '',   // the long "anon public" key
+  SUPABASE_URL: 'https://xwdhdbmhfhxnspxlwytx.supabase.co',      // e.g. 'https://abcdxyz.supabase.co'
+  SUPABASE_ANON_KEY: 'sb_publishable_CXnleMBPM3Th9uJfspFMSg_YgRjEhUe', // the long "anon public" key
 
   // true = the whole site needs a login (only you and Khaled). false = public site, login only for the desk.
   LOCK_SITE: true,
@@ -502,7 +502,7 @@ const base = {locale: 'en', colorTheme: 'light', isTransparent: true};
 const ar = {locale: 'ar_AE'}; // news and recommendations in Arabic
 tv('tape', 'ticker-tape', {...base, symbols: [
   {proName: GOLD, title: 'Gold'}, {proName: 'BINANCE:BTCUSDT', title: 'Bitcoin'}, {proName: 'FX:EURUSD', title: 'EUR/USD'},
-  {proName: 'OANDA:XAGUSD', title: 'Silver'}, {proName: 'TVC:DXY', title: 'DXY'}, {proName: 'BINANCE:ETHUSDT', title: 'Ethereum'},
+  {proName: 'OANDA:XAGUSD', title: 'Silver'}, {proName: 'BINANCE:ETHUSDT', title: 'Ethereum'},
   {proName: 'FX:GBPUSD', title: 'GBP/USD'}, {proName: 'FX:USDJPY', title: 'USD/JPY'}], showSymbolLogo: true, displayMode: 'adaptive'});
 tv('goldQuote', 'mini-symbol-overview', {...base, symbol: GOLD, autosize: true, dateRange: '1D', chartOnly: false, noTimeScale: true, trendLineColor: '#b8862b', underLineColor: 'rgba(243,213,138,.35)', underLineBottomColor: 'rgba(243,213,138,0)'});
 const ta = (id, h) => tv(id, 'technical-analysis', {...base, ...ar, symbol: GOLD, interval: '15m', width: '100%', height: h, showIntervalTabs: true, displayMode: 'single'});
