@@ -243,6 +243,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;a
 .lv b{font:700 19px Manrope;font-variant-numeric:tabular-nums;direction:ltr;display:block}
 .lv .sl b{color:var(--dn)}.lv .tp b{color:var(--up)}
 .now{font:600 16px "IBM Plex Sans Arabic";margin:0}.now .pl.up{color:var(--up)}.now .pl.dn{color:var(--dn)}
+.reads{display:grid;gap:8px;padding:12px 14px;border-radius:16px;background:#fbf8f1;box-shadow:inset 0 0 0 1px var(--hair)}.reads div{display:flex;gap:10px;font-size:14px;line-height:1.55;color:#3a3e48}.reads b{flex:0 0 92px;color:var(--gold);font-weight:700}
 .rs{margin:0;padding-inline-start:18px;color:#3a3e48;font-size:14.5px}
 .sfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:13px;color:var(--mut)}
 .sfoot button{min-height:38px;padding:0 14px;border-radius:999px;border:0;background:#25d366;color:#fff;font:700 13.5px "IBM Plex Sans Arabic";cursor:pointer}
@@ -377,15 +378,15 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;a
  <div class="wrap ar" dir="rtl">
   <div class="sh"><div><div class="eyebrow">Signals</div><h2>التوصيات دلوقتي</h2><p>اعمل إيه، تدخل بكام، وتقفل فين. بتتحدث مع كل حركة سعر.</p></div></div>
   <div class="scards"><article class="scard" id="sc-gold"></article><article class="scard" id="sc-btc"></article></div>
-  <p class="disc">إشارات فنية أوتوماتيك من السعر اللحظي بقواعد ثابتة (اتجاه فريم 15 دقيقة مع الساعة، الزخم، ومتوسط الحركة ATR). مش ضمان ربح: خاطر بـ 1 لـ 2% بس من حسابك في الصفقة. سعر إشارة الدهب من السوق العالمي (سبوت)، وممكن يفرق دولار أو اتنين عن Vantage.</p>
+  <p class="disc">كل توصية بتتبني على 3 قرايات مع بعض: قراية السعر (فريم 15 دقيقة والساعة والزخم)، قراية السوق (فريم 4 ساعات، حركة الدولار، الدعم والمقاومة، والجلسة)، وقراية الأخبار العالمية في آخر 6 ساعات. لو واحدة منهم ضد الصفقة، التوصية بتستنى. ده تحليل أوتوماتيك بقواعد ثابتة. مش ضمان ربح: خاطر بـ 1 لـ 2% بس من حسابك في الصفقة. سعر إشارة الدهب من السوق العالمي (سبوت)، وممكن يفرق دولار أو اتنين عن Vantage.</p>
  </div>
 </section>
 <section class="band" id="mysignals">
  <div class="wrap">
   <div class="sig ar" dir="rtl" style="max-width:760px">
-   <div class="eyebrow">Hesham</div>
-   <h2>توصيات هشام</h2>
-   <p>التوصيات اللي بتنزلها بإيدك، وبتظهر لخالد لحظتها.</p>
+   <div class="eyebrow">Desk</div>
+   <h2>توصيات يدوية</h2>
+   <p>التوصيات اللي بتتنزل بالإيد من لوحة الأدمن، وبتظهر لكل الأعضاء لحظتها.</p>
    <form class="sigform" id="sigForm" hidden>
     <h4>توصية جديدة</h4>
     <div class="fgrid">
@@ -422,9 +423,9 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;a
     <p class="sub" id="today"></p>
     <div class="sessions" id="sess"></div>
     <div class="desknote ar" dir="rtl" id="deskNote" hidden>
-     <h4>ملاحظة هشام النهارده</h4>
+     <h4>ملاحظة السوق النهارده</h4>
      <p id="noteBody">مفيش ملاحظة لسه.</p>
-     <div id="noteEdit" hidden><label for="noteTa" style="position:absolute;width:1px;height:1px;overflow:hidden">ملاحظة اليوم</label><textarea id="noteTa" rows="3" placeholder="اكتب ملاحظتك لخالد عن السوق النهارده"></textarea><button type="button" class="btn ink" id="noteSave">احفظ الملاحظة</button><span class="saved" id="noteMsg"></span></div>
+     <div id="noteEdit" hidden><label for="noteTa" style="position:absolute;width:1px;height:1px;overflow:hidden">ملاحظة اليوم</label><textarea id="noteTa" rows="3" placeholder="اكتب ملاحظة السوق النهارده"></textarea><button type="button" class="btn ink" id="noteSave">احفظ الملاحظة</button><span class="saved" id="noteMsg"></span></div>
     </div>
     <div class="arow"><h3>Bitcoin</h3><div class="tf" id="tfs"><button data-tf="15m">15m</button><button data-tf="1h" aria-pressed="true">1H</button><button data-tf="4h">4H</button><button data-tf="1d">1D</button></div></div>
     <div class="biasrow"><span class="bias neu" id="biasTag" dir="rtl">بيحسب…</span><div class="meter" aria-hidden="true"><i id="meterDot" style="left:50%"></i></div></div>
@@ -498,10 +499,10 @@ window.KASEEB_CONFIG = {
   SUPABASE_URL: 'https://xwdhdbmhfhxnspxlwytx.supabase.co',      // e.g. 'https://abcdxyz.supabase.co'
   SUPABASE_ANON_KEY: 'sb_publishable_CXnleMBPM3Th9uJfspFMSg_YgRjEhUe', // the long "anon public" key
 
-  // true = the whole site needs a login (only you and Khaled). false = public site, login only for the desk.
+  // true = the whole site needs a login (members only). false = public site, login only for the desk.
   LOCK_SITE: true,
 
-  // Usernames map to the emails you create in Supabase: hesham -> hesham@kaseeb.app
+  // Usernames map to the emails you create in Supabase: name -> name@kaseeb.app
   LOGIN_DOMAIN: 'kaseeb.app',
 
   // Backup recommendations shown only when Supabase isn't set up yet.
@@ -821,7 +822,7 @@ const STATUS = {open: 'مفتوحة', tp: 'ضربت الهدف', sl: 'ضربت �
 const whenAr = t => new Intl.DateTimeFormat('ar-EG', {timeZone: 'Africa/Cairo', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'}).format(new Date(t));
 function renderSignals(list, admin) {
   if (!list.length) {
-    $('sigList').innerHTML = '<div class="sigi"><span>مفيش توصية منك لسه. أول ما تنزل واحدة هتظهر هنا لخالد.</span></div>';
+    $('sigList').innerHTML = '<div class="sigi"><span>مفيش توصية يدوية لسه.</span></div>';
     return;
   }
   $('sigList').innerHTML = list.map(s => {
@@ -858,8 +859,8 @@ if (!standalone && !isIOS) setTimeout(showInst, 4000);
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
 /* 11. Login and desk (Supabase)
-   Hesham = admin: posts and manages signals, writes the day's note.
-   Khaled = viewer: sees everything, changes nothing. Supabase enforces this on the server. */
+   Admin: posts and manages signals, writes the day's note.
+   Viewer: sees everything, changes nothing. Supabase enforces this on the server. */
 const SB_ON = !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && window.supabase);
 const gate = $('gate');
 let sb = null, me = null, sigs = [];
@@ -876,11 +877,16 @@ async function loadNote() {
   if (me?.role === 'admin') $('noteTa').value = data?.body || '';
 }
 async function enter(user) {
-  const {data: prof} = await sb.from('profiles').select('username,display_name,role').eq('id', user.id).maybeSingle();
+  let {data: prof} = await sb.from('profiles').select('username,display_name,role').eq('id', user.id).maybeSingle();
+  if (!prof) {   // profile row not readable yet: fall back to the two known accounts (database rules still guard every write)
+    const u = (user.email || '').toLowerCase().split('@')[0];
+    if (u === 'hesham') prof = {username: 'hesham', display_name: '', role: 'admin'};
+    else if (u === 'khaled') prof = {username: 'khaled', display_name: '', role: 'viewer'};
+  }
   if (!prof) { $('gErr').textContent = 'This account has no access to KASEEB.'; await sb.auth.signOut(); show(gate, true); return; }
   me = prof;
   show(gate, false); show($('signIn'), false); show($('who'), true);
-  $('whoName').textContent = prof.display_name;
+  $('whoName').textContent = '';
   $('whoRole').textContent = prof.role === 'admin' ? 'Admin' : 'View only';
   const admin = prof.role === 'admin';
   show($('deskNote'), true); show($('noteEdit'), admin); show($('sigForm'), admin); window.KZ_ADMIN = admin;
@@ -1003,11 +1009,15 @@ const SA = {
 const SK = {gold: {}, btc: {}};
 async function loadSK(key) {
   const a = SA[key];
-  for (const tf of ['5m', '15m', '1h']) {
+  for (const tf of ['5m', '15m', '1h', '4h']) {
     try { const j = await api('/api/v3/klines?symbol=' + a.sym + '&interval=' + tf + '&limit=' + (tf === '1h' ? 300 : 200)); SK[key][tf] = j.map(x => ({t: x[0], o: +x[1], h: +x[2], l: +x[3], c: +x[4], ct: x[6]})); } catch (e) {}
   }
 }
-function loadSigData() { loadSK('gold'); loadSK('btc'); }
+function loadSigData() { loadSK('gold'); loadSK('btc'); loadUsd(); }
+const USDK = {h1: null};
+async function loadUsd() { // EUR/USD 1h as the live dollar gauge: euro up = dollar weak
+  try { const j = await api('/api/v3/klines?symbol=EURUSDT&interval=1h&limit=120'); USDK.h1 = j.map(x => ({c: +x[4], ct: x[6]})).filter(c => c.ct < Date.now()); } catch (e) {}
+}
 loadSigData(); setInterval(loadSigData, 30000);
 const shift = (k, o) => k.map(c => ({t: c.t, ct: c.ct, o: c.o + o, h: c.h + o, l: c.l + o, c: c.c + o}));
 const closed = k => k.filter(c => c.ct < Date.now());
@@ -1016,6 +1026,76 @@ const sv = (key, v) => { try { localStorage.setItem('kz_sig_' + key, JSON.string
 const lh = key => { try { return JSON.parse(localStorage.getItem('kz_hist_' + key)) || []; } catch (e) { return []; } };
 const pushH = (key, h) => { const a = [h, ...lh(key)].slice(0, 6); try { localStorage.setItem('kz_hist_' + key, JSON.stringify(a)); } catch (e) {} };
 const SIGS = {gold: ld('gold'), btc: ld('btc')}, VIEW = {gold: null, btc: null};
+/* 14b. Expert readings: price, market (4h trend, dollar, levels, session) and news */
+const nz = t => String(t).replace(/[إأآ]/g, 'ا').replace(/ة\b/g, 'ه');
+const RX = {
+  up: /ارتفع|يرتفع|ترتفع|ارتفاع|صعود|يصعد|تصعد|قفز|يقفز|تقفز|مكاسب|يتجاوز|تتجاوز|اعلى مستو|يتعافى|تتعافى|يرتد|ترتد|ارتداد|تتمسك بمستوى اعلى/,
+  dn: /انخفض|ينخفض|تنخفض|انخفاض|تراجع|يتراجع|تتراجع|هبط|يهبط|تهبط|هبوط|خسائر|ادنى مستو|يفقد|تفقد|ضغوط|ينزلق|تنزلق|دون \d/,
+  gold: /ذهب|المعدن الاصفر|المعادن النفيس/, btc: /بيتكوين|بتكوين|العملات المشفر|الكريبتو/,
+  usd: /الدولار الامريكي|مؤشر الدولار|الدولار(?! الكندي| الاسترالي| النيوزيلندي)|عوائد|السندات|الخزانه/,
+  fx: /^(اليورو|الجنيه الاسترليني|الاسترليني|الين|الدولار الكندي|الدولار الاسترالي|الفرنك)/,
+  hike: /رفع (اسعار )?الفائده|تشديد/, cut: /خفض (اسعار )?الفائده|تيسير/,
+  geo: /حرب|هجوم|استهداف|تصعيد|صواريخ|ضربه|توتر|غزو/,
+  out: /تدفقات خارج|التدفقات الخارج|تدفقات خروج|نزوح|خروج صناديق/, in: /تدفقات داخل|تدفقات ايجابي/, hack: /اختراق منصه|قرصنه|سرقه/
+};
+function hdir(t, rx) { // direction word closest to the subject (e.g. «صعود عوائد السندات» = yields up)
+  const m = t.match(rx); if (!m) return 0;
+  const at = m.index, g = r => new RegExp(r.source, 'g');
+  let best = 0, dist = 1e9;
+  for (const [r, v] of [[RX.up, 1], [RX.dn, -1]]) for (const x of t.matchAll(g(r))) { const dd = Math.abs(x.index - at); if (dd < dist) { dist = dd; best = v; } }
+  return dist <= 40 ? best : 0;
+}
+function newsRead(key) { // headlines of the last 6 hours, newer ones count more
+  let sc = 0, top = null, n = 0, wait = false;
+  for (const it of NEWS) {
+    const age = (Date.now() - it.at) / 3600000; if (age > 6) continue;
+    const t = nz(it.t); if (/^(سهم|اسهم)/.test(t)) continue;
+    let w = 0;
+    if (key === 'gold') {
+      if (RX.gold.test(t)) w = hdir(t, RX.gold); else if (RX.usd.test(t) && !RX.btc.test(t)) w = -hdir(t, RX.usd); else if (RX.fx.test(t)) w = 0.5 * hdir(t, RX.fx);
+      if (RX.hike.test(t)) w -= 0.7; if (RX.cut.test(t)) w += 0.7; if (RX.geo.test(t) && !RX.btc.test(t)) w += 0.7;
+    } else {
+      if (RX.btc.test(t)) { w = hdir(t, RX.btc); if (RX.out.test(t)) w -= 0.7; if (RX.in.test(t)) w += 0.7; if (RX.hack.test(t)) w -= 1; }
+      else if (RX.usd.test(t)) w = -0.5 * hdir(t, RX.usd);
+      if (RX.hike.test(t)) w -= 0.5; if (RX.cut.test(t)) w += 0.5;
+    }
+    if (/قبيل بيانات|ترقب بيانات|قبل بيانات/.test(t) && age < 3) wait = true;
+    w = Math.max(-1.5, Math.min(1.5, w)) * (age <= 2 ? 1 : 0.5);
+    if (!w) continue;
+    sc += w; n++;
+    if (!top || Math.abs(w) > Math.abs(top.w)) top = {w, t: it.t};
+  }
+  sc = Math.max(-3, Math.min(3, sc));
+  const bias = sc >= 1 ? 'bull' : sc <= -1 ? 'bear' : 'neu';
+  const nm = SA[key].ar, ll = 'لل' + nm.slice(2);
+  let txt = !n ? 'مفيش أخبار مؤثرة على ' + nm + ' في آخر 6 ساعات.' : bias === 'neu' ? 'الأخبار متعادلة ' + ll + ' دلوقتي.' : (bias === 'bull' ? 'إيجابية ' : 'سلبية ') + ll + ': «' + (top.t.length > 80 ? top.t.slice(0, 78) + '…' : top.t) + '»';
+  if (wait) txt += ' · السوق مستني بيانات مهمة، خلي بالك من الحركة المفاجئة.';
+  return {sc, bias, txt};
+}
+function usdRead() {
+  const k = USDK.h1; if (!k || k.length < 60) return {sc: 0, txt: 'الدولار: بيحمّل'};
+  const c = k.map(x => x.c), e20 = ema(c, 20).at(-1), e50 = ema(c, 50).at(-1), ch = c.at(-1) / c.at(-7) - 1;
+  if (e20 > e50 && ch > 0) return {sc: 1, txt: 'الدولار ضعيف (اليورو طالع)'};
+  if (e20 < e50 && ch < 0) return {sc: -1, txt: 'الدولار قوي (اليورو نازل)'};
+  return {sc: 0, txt: 'الدولار مستقر'};
+}
+function marketRead(key, px, k1, c4) {
+  const b4 = c4 ? c4.bias : 'neu', L = levels(k1, px), U = key === 'gold' ? usdRead() : {sc: 0, txt: ''};
+  if (!(L.res > px)) L.res = Infinity; if (!(L.sup < px)) L.sup = -Infinity;   // new high or low: nothing in the way
+  const sc = (b4 === 'bull' ? 1 : b4 === 'bear' ? -1 : 0) + U.sc;
+  const u = new Date().getUTCHours(), asia = key === 'gold' && (u >= 22 || u < 7);
+  const d = SA[key].d;
+  const txt = 'فريم 4 ساعات ' + BN[b4] + (U.txt ? ' · ' + U.txt : '') + ' · ' + (isFinite(L.sup) ? 'دعم ' + f(L.sup, d) : 'مفيش دعم قريب') + ' و' + (isFinite(L.res) ? 'مقاومة ' + f(L.res, d) : 'مفيش مقاومة قريبة') + (asia ? ' · جلسة آسيا: الحركة أهدى' : '');
+  return {b4, U, sup: L.sup, res: L.res, sc, txt};
+}
+function confOf(side, key, M, N) {
+  const sg = side === 'buy' ? 1 : -1; let ok = 0, bad = 0;
+  const b4 = M.b4 === 'bull' ? 1 : M.b4 === 'bear' ? -1 : 0;
+  if (b4 === sg) ok++; else if (b4 === -sg) bad++;
+  if (key === 'gold') { if (M.U.sc === sg) ok++; else if (M.U.sc === -sg) bad++; }
+  if (N.sc * sg >= 1) ok++; else if (N.sc * sg <= -1) bad++;
+  return bad ? 'متوسطة' : ok >= 2 ? 'عالية' : 'متوسطة';
+}
 function closeSig(key, why, px) {
   const s = SIGS[key]; if (!s) return;
   const pl = (s.side === 'buy' ? px - s.entry : s.entry - px);
@@ -1033,6 +1113,22 @@ function evalSig(key) {
   let rule = 'wait';
   if (c15.sc >= 2 && c1.sc >= 1 && c15.r < 72) rule = 'buy';
   else if (c15.sc <= -2 && c1.sc <= -1 && c15.r > 28) rule = 'sell';
+  const prule = rule;
+  const k4 = k['4h'] ? closed(shift(k['4h'], off)) : null;
+  const c4 = k4 && k4.length >= 60 ? analyze(k4.map(c => ({...c})), k4.at(-1).c) : null;
+  const M = marketRead(key, px, k1, c4), N = newsRead(key);
+  const e0 = k15.at(-1).c, d0 = Math.max(1.5 * A, e0 * 0.0015), lim = key === 'gold' ? 2 : 1;
+  let block = '';
+  if (rule === 'buy') {
+    if (N.sc <= -1.5) block = 'السعر بيقول شراء، بس الأخبار ضده دلوقتي. ' + N.txt;
+    else if (M.sc <= -lim) block = 'السعر بيقول شراء، بس السوق الكبير ضده (' + M.txt + ').';
+    else if (M.res - e0 < 0.8 * d0) block = 'السعر بيقول شراء، بس المقاومة ' + f(M.res, a.d) + ' قريبة قوي ومفيش مسافة للهدف. استنى اختراقها.';
+  } else if (rule === 'sell') {
+    if (N.sc >= 1.5) block = 'السعر بيقول بيع، بس الأخبار ضده دلوقتي. ' + N.txt;
+    else if (M.sc >= lim) block = 'السعر بيقول بيع، بس السوق الكبير ضده (' + M.txt + ').';
+    else if (e0 - M.sup < 0.8 * d0) block = 'السعر بيقول بيع، بس الدعم ' + f(M.sup, a.d) + ' قريب قوي ومفيش مسافة للهدف. استنى كسره.';
+  }
+  if (block) rule = 'wait';
   let s = SIGS[key];
   const mkt = a.open();
   if (s) { // manage the open trade on every tick
@@ -1045,30 +1141,40 @@ function evalSig(key) {
       s.lastBar = barT; sv(key, s);
       const c5 = k5.map(c => c.c), e20 = ema(c5, 20).at(-1), m12 = ema(c5, 12), m26 = ema(c5, 26), mac = m12.map((x, i) => x - m26[i]), hist = mac.at(-1) - ema(mac, 9).at(-1);
       const turned = up ? (k5.at(-1).c < e20 && hist < 0 && c15.sc <= 0) : (k5.at(-1).c > e20 && hist > 0 && c15.sc >= 0);
-      if ((up && rule === 'sell') || (!up && rule === 'buy')) { closeSig(key, 'الاتجاه اتعكس', px); s = null; }
-      else if (turned) { s.exit = {t: Date.now(), px}; sv(key, s); }
+      if ((up && prule === 'sell') || (!up && prule === 'buy')) { closeSig(key, 'الاتجاه اتعكس', px); s = null; }
+      else if (turned) { s.exit = {t: Date.now(), px, why: 'الزخم على فريم 5 دقايق اتعكس ضد الصفقة.'}; sv(key, s); }
+      else if (up ? N.sc <= -2 : N.sc >= 2) { s.exit = {t: Date.now(), px, why: 'الأخبار قلبت ضد الصفقة: ' + N.txt}; sv(key, s); }
     }
     s = SIGS[key];
     if (s && s.exit && Date.now() - s.exit.t > 15 * 60000) { closeSig(key, 'اتقفلت لأن السوق قلب', s.exit.px); s = null; }
   }
   let used = null; try { used = +localStorage.getItem('kz_used_' + key); } catch (e) {}
   if (!s && mkt && rule !== 'wait' && used !== barT) { // new signal only on a fresh closed candle
-    const e = k15.at(-1).c, up = rule === 'buy', d = Math.max(1.5 * A, e * 0.0015);
-    s = {side: rule, entry: e, sl: up ? e - d : e + d, tp1: up ? e + d : e - d, tp2: up ? e + 2 * d : e - 2 * d, t: Date.now(), bar: barT, lastBar: barT, why: c15.why.slice(0, 3), h1: c1.bias};
+    const e = e0, up = rule === 'buy', d = d0;
+    let tp2 = up ? e + 2 * d : e - 2 * d;
+    if (up && M.res > e + 1.2 * d && M.res < tp2) tp2 = M.res - 0.1 * A;
+    if (!up && M.sup < e - 1.2 * d && M.sup > tp2) tp2 = M.sup + 0.1 * A;
+    s = {side: rule, entry: e, sl: up ? e - d : e + d, tp1: up ? e + d : e - d, tp2, t: Date.now(), bar: barT, lastBar: barT, why: c15.why.slice(0, 3), h1: c1.bias, conf: confOf(rule, key, M, N)};
     SIGS[key] = s; sv(key, s); try { localStorage.setItem('kz_used_' + key, String(barT)); } catch (e) {}
   }
   const hi = Math.max(...k15.slice(-8).map(c => c.h)), lo = Math.min(...k15.slice(-8).map(c => c.l));
-  Object.assign(v, {state: s ? (s.exit ? 'exit' : s.side) : (mkt ? 'wait' : 'closed'), s, A, c15, c1, hi, lo, rule});
+  Object.assign(v, {state: s ? (s.exit ? 'exit' : s.side) : (mkt ? 'wait' : 'closed'), s, A, c15, c1, hi, lo, rule, prule, block, M, N});
   VIEW[key] = v;
 }
 const f = (n, d) => fmt(n, d);
 function waitWhy(v, d) {
+  if (v.block) return v.block;
   const b15 = v.c15.bias, b1 = v.c1.bias, r = v.c15.r;
   if (b15 === 'bull' && b1 !== 'bear' && r >= 72) return 'الاتجاه صاعد بس السعر مشدود (RSI ' + f(r, 0) + '). ماتشتريش وهو طاير، استنى رجوع قرب ' + f(v.c15.e20, d) + '.';
   if (b15 === 'bear' && b1 !== 'bull' && r <= 28) return 'الاتجاه هابط بس السعر نزل جامد (RSI ' + f(r, 0) + '). ماتبيعش في القاع، استنى ارتداد قرب ' + f(v.c15.e20, d) + '.';
   if (b15 !== 'neu' && b1 !== 'neu' && b15 !== b1) return 'فريم 15 دقيقة ' + BN[b15] + ' وفريم الساعة ' + BN[b1] + ': مش متفقين، فمفيش دخول آمن.';
-  if (!v.s && v.rule !== 'wait') return 'الإشارة اللي على الشمعة دي اتقفلت خلاص. التوصية الجاية بعد قفلة شمعة 15 دقيقة الجاية.';
+  if (!v.s && v.prule !== 'wait') return 'الإشارة اللي على الشمعة دي اتقفلت خلاص. التوصية الجاية بعد قفلة شمعة 15 دقيقة الجاية.';
   return 'السوق محايد. أول ما الاتجاه والزخم يتفقوا هتطلع توصية هنا بالدخول والوقف والهدف.';
+}
+function readsH(v, d) {
+  if (!v.M) return '';
+  return '<div class="reads"><div><b>قراية السعر</b><span>فريم 15 دقيقة ' + BN[v.c15.bias] + ' · فريم الساعة ' + BN[v.c1.bias] + ' · RSI ' + f(v.c15.r, 0) + '</span></div>' +
+    '<div><b>قراية السوق</b><span>' + esc(v.M.txt) + '</span></div><div><b>قراية الأخبار</b><span>' + esc(v.N.txt) + '</span></div></div>';
 }
 function renderSig(key) {
   const a = SA[key], v = VIEW[key], el = $('sc-' + key), d = a.d;
@@ -1081,18 +1187,18 @@ function renderSig(key) {
   if (v.state === 'wait') {
     el.innerHTML = head + '<div class="act wait">استنى، مفيش دخول دلوقتي</div>' +
       '<div class="lv"><div class="tp"><span>شراء لو اخترق</span><b>' + f(v.hi, d) + '</b></div><div class="sl"><span>بيع لو كسر</span><b>' + f(v.lo, d) + '</b></div><div><span>اتجاه 15 دقيقة</span><b class="ar" style="font-family:Alexandria">' + BN[v.c15.bias] + '</b></div><div><span>اتجاه الساعة</span><b class="ar" style="font-family:Alexandria">' + BN[v.c1.bias] + '</b></div></div>' +
-      '<p class="now">' + waitWhy(v, d) + '</p>' + histH;
+      '<p class="now">' + waitWhy(v, d) + '</p>' + readsH(v, d) + histH;
     return;
   }
   const s = v.s, up = s.side === 'buy', pl = up ? v.px - s.entry : s.entry - v.px;
   const late = (up ? v.px - s.entry : s.entry - v.px) > 0.6 * (Math.abs(s.tp1 - s.entry));
   let act = v.state === 'exit' ? '<div class="act exit">اقفل دلوقتي: السوق بيقلب</div>' : '<div class="act ' + s.side + '">' + (up ? 'شراء' : 'بيع') + (s.be ? ': خد ربح جزئي' : ' دلوقتي') + '</div>';
-  let note = v.state === 'exit' ? 'الزخم على فريم 5 دقايق اتعكس ضد الصفقة. اقفل أو خد اللي كسبته.' : s.be ? 'الهدف الأول اتضرب. خد جزء من الربح، والوقف بقى على سعر الدخول.' : late ? 'السعر بعد عن الدخول. لو لسه مادخلتش، استنى رجوع قرب ' + f(s.entry, d) + '.' : (up ? 'ادخل شراء قرب ' : 'ادخل بيع قرب ') + f(s.entry, d) + '، والوقف والهدف تحت.';
+  let note = v.state === 'exit' ? (s.exit.why || 'السوق بيقلب ضد الصفقة.') + ' اقفل أو خد اللي كسبته.' : s.be ? 'الهدف الأول اتضرب. خد جزء من الربح، والوقف بقى على سعر الدخول.' : late ? 'السعر بعد عن الدخول. لو لسه مادخلتش، استنى رجوع قرب ' + f(s.entry, d) + '.' : (up ? 'ادخل شراء قرب ' : 'ادخل بيع قرب ') + f(s.entry, d) + '، والوقف والهدف تحت.';
   el.innerHTML = head + act +
     '<div class="lv"><div><span>الدخول</span><b>' + f(s.entry, d) + '</b></div><div class="sl"><span>' + (s.be ? 'الوقف (على الدخول)' : 'وقف الخسارة') + '</span><b>' + f(s.sl, d) + '</b></div><div class="tp"><span>الهدف 1</span><b>' + f(s.tp1, d) + '</b></div><div class="tp"><span>الهدف 2</span><b>' + f(s.tp2, d) + '</b></div></div>' +
     '<p class="now">' + note + '</p><p class="now">السعر دلوقتي <span class="num">' + f(v.px, d) + '</span> · الصفقة <span class="pl num ' + (pl >= 0 ? 'up' : 'dn') + '">' + (pl >= 0 ? '+' : '') + f(pl, d) + '$</span> للوحدة</p>' +
-    '<ul class="rs">' + (s.why || []).map(w => '<li>' + w + '</li>').join('') + '<li>اتجاه الساعة: ' + BN[s.h1] + '</li></ul>' +
-    '<div class="sfoot"><span>اتطلعت ' + cairoHM(s.t) + ' · فريم 15 دقيقة</span></div>' + histH;
+    readsH(v, d) +
+    '<div class="sfoot"><span>اتطلعت ' + cairoHM(s.t) + ' · فريم 15 دقيقة</span>' + (s.conf ? '<span>ثقة الإشارة: ' + s.conf + '</span>' : '') + '</div>' + histH;
 }
 function sigLoop() { for (const k of ['gold', 'btc']) { try { evalSig(k); renderSig(k); } catch (e) {} } }
 setInterval(sigLoop, 1000);
