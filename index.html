@@ -79,19 +79,20 @@ nav a:hover{color:var(--ink)}nav a:hover::after{right:0}
 .hero h1 em{font-style:italic}
 .lead{color:var(--mut);font-size:18px;max-width:54ch;margin:18px 0 26px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.quotes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:clamp(34px,5vw,60px);border-top:1px solid var(--hair)}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(34px,5vw,60px);border-top:1px solid var(--hair)}
 .q{padding:22px 0 6px}
 .q+.q{padding-inline-start:clamp(18px,4vw,56px);border-inline-start:1px solid var(--hair)}
 .q:first-child{padding-inline-end:clamp(18px,4vw,56px)}
 .qh{display:flex;align-items:center;gap:10px;font:600 14px Manrope;color:var(--mut)}
 .qh .sym{color:var(--ink);font-size:15px}
-.big{font:500 clamp(44px,6.4vw,84px)/1 "Bodoni Moda",serif;font-variant-numeric:lining-nums tabular-nums;margin:14px 0 6px;transition:color .3s;direction:ltr}
+.big{font:500 clamp(38px,4.4vw,64px)/1 "Bodoni Moda",serif;font-variant-numeric:lining-nums tabular-nums;margin:14px 0 6px;transition:color .3s;direction:ltr}
 .big.up{color:var(--up)}.big.dn{color:var(--dn)}
 .chg{font:600 15px Manrope}.chg.up{color:var(--up)}.chg.dn{color:var(--dn)}
 .spark{display:block;width:100%;height:64px;margin-top:10px}
 .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:10px;font-size:12.5px;color:var(--mut)}
 .meta b{color:var(--ink);font-weight:600}
-.tvbox{height:200px;margin-top:8px}
+.tvbox{height:150px;margin-top:8px}
+.tvl{font-size:12px;color:var(--mut);margin-top:10px}
 .ios{display:none;font-size:13px;color:var(--mut);margin-top:10px}
 #install{display:none}
 
@@ -230,7 +231,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;a
 .acts button.del{color:var(--dn)}
 /* signal desk */
 .desk{background:linear-gradient(180deg,#fff 0%,#fbf6ea 100%);border-top:1px solid var(--hair)}
-.scards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.scards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(16px,3vw,32px)}
 .scard{background:#fff;border-radius:26px;padding:clamp(18px,2.4vw,28px);box-shadow:0 30px 60px -40px rgba(80,58,14,.5),0 0 0 1px rgba(231,220,196,.8);display:flex;flex-direction:column;gap:14px}
 .sch{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .sch h3{font:700 24px Alexandria,"IBM Plex Sans Arabic",sans-serif}
@@ -324,7 +325,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;a
  </defs>
 </svg>
 
-<div id="intro" aria-hidden="true"><div><svg class="lg"><use href="#logo"/></svg><p>KASEEB<span>GOLD · BITCOIN</span></p></div></div>
+<div id="intro" aria-hidden="true"><div><svg class="lg"><use href="#logo"/></svg><p>KASEEB<span>GOLD · BITCOIN · FX</span></p></div></div>
 
 <div id="gate" class="gate">
  <form id="gateForm" class="gatebox" autocomplete="on">
@@ -342,7 +343,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;a
 
 <header>
  <div class="wrap top">
-  <a class="brand" href="#top" aria-label="Kaseeb"><svg><use href="#logo"/></svg><span><b>KASEEB</b><small>GOLD · BITCOIN</small></span></a>
+  <a class="brand" href="#top" aria-label="Kaseeb"><svg><use href="#logo"/></svg><span><b>KASEEB</b><small>GOLD · BITCOIN · FX</small></span></a>
   <nav aria-label="Sections"><a href="#prices">Prices</a><a href="#signals">Signals</a><a href="#news">News</a><a href="#agent">Agent</a><a href="#chart">Chart</a><a href="#academy">Academy</a></nav>
   <div class="who" id="who" hidden><span class="wn" id="whoName"></span><span class="wr" id="whoRole"></span><button type="button" id="signOut">Sign out</button></div>
   <button type="button" class="btn line" id="signIn" hidden>Sign in</button>
@@ -367,8 +368,17 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;a
    </div>
    <div class="q" id="goldCard">
     <div class="qh"><span class="sym">Gold</span><span id="goldSym">XAU / USD</span><span class="live" style="margin-inline-start:auto"><i class="dot"></i>Live</span></div>
+    <div class="big" id="goldPx">—</div>
+    <div class="meta"><span>World spot · every second</span><span>Updated <b class="num" id="goldAge">—</b></span></div>
+    <div class="tvl"><span id="goldSrc">Vantage</span> XAU/USD · TradingView</div>
     <div class="tvbox" id="goldQuote"></div>
-    <div class="meta"><span>Source <b id="goldSrc">Vantage</b> via TradingView · live stream</span></div>
+   </div>
+   <div class="q" id="eurCard">
+    <div class="qh"><span class="sym">Euro</span><span>EUR / USD</span><span class="live" style="margin-inline-start:auto"><i class="dot"></i>Live</span></div>
+    <div class="big" id="eurPx">—</div>
+    <div class="meta"><span>Binance book · every second</span><span>Updated <b class="num" id="eurAge">—</b></span></div>
+    <div class="tvl">EUR/USD market rate · TradingView</div>
+    <div class="tvbox" id="eurQuote"></div>
    </div>
   </div>
  </div>
@@ -377,8 +387,8 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;a
 <section class="band desk" id="signals">
  <div class="wrap ar" dir="rtl">
   <div class="sh"><div><div class="eyebrow">Signals</div><h2>التوصيات دلوقتي</h2><p>اعمل إيه، تدخل بكام، وتقفل فين. بتتحدث مع كل حركة سعر.</p></div></div>
-  <div class="scards"><article class="scard" id="sc-gold"></article><article class="scard" id="sc-btc"></article></div>
-  <p class="disc">كل توصية بتتبني على 3 قرايات مع بعض: قراية السعر (فريم 15 دقيقة والساعة والزخم)، قراية السوق (فريم 4 ساعات، حركة الدولار، الدعم والمقاومة، والجلسة)، وقراية الأخبار العالمية في آخر 6 ساعات. لو واحدة منهم ضد الصفقة، التوصية بتستنى. ده تحليل أوتوماتيك بقواعد ثابتة. مش ضمان ربح: خاطر بـ 1 لـ 2% بس من حسابك في الصفقة. سعر إشارة الدهب من السوق العالمي (سبوت)، وممكن يفرق دولار أو اتنين عن Vantage.</p>
+  <div class="scards"><article class="scard" id="sc-gold"></article><article class="scard" id="sc-btc"></article><article class="scard" id="sc-eur"></article></div>
+  <p class="disc">كل توصية بتتبني على 3 قرايات مع بعض: قراية السعر (فريم 15 دقيقة والساعة والزخم)، قراية السوق (فريم 4 ساعات، حركة الدولار، الدعم والمقاومة، والجلسة)، وقراية الأخبار العالمية في آخر 6 ساعات. لو واحدة منهم ضد الصفقة، التوصية بتستنى. ده تحليل أوتوماتيك بقواعد ثابتة. مش ضمان ربح: خاطر بـ 1 لـ 2% بس من حسابك في الصفقة. سعر الدهب بيتحدث كل ثانية من دفتر أوامر PAXG على Binance، ومظبوط على السعر العالمي (سبوت) أول ما يتحدث، وممكن يفرق دولار أو اتنين عن Vantage. سعر اليورو من Binance (EUR/USDT مقسوم على USDC/USDT)، وممكن يفرق نقطة أو اتنين عن Vantage.</p>
  </div>
 </section>
 <section class="band" id="mysignals">
@@ -406,7 +416,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;a
 <section class="band news" id="news">
  <div class="wrap">
   <div class="sh"><div><div class="eyebrow">Breaking</div><h2>Live news</h2><p>Global market news in Arabic that moves gold, the dollar and Bitcoin, refreshed every two minutes.</p></div>
-   <div class="seg ar" id="ntabs" dir="rtl"><button aria-pressed="true" data-k="all">الكل</button><button aria-pressed="false" data-k="gold">الدهب</button><button aria-pressed="false" data-k="usd">الدولار والفيدرالي</button><button aria-pressed="false" data-k="crypto">البيتكوين</button></div></div>
+   <div class="seg ar" id="ntabs" dir="rtl"><button aria-pressed="true" data-k="all">الكل</button><button aria-pressed="false" data-k="gold">الدهب</button><button aria-pressed="false" data-k="usd">الدولار والفيدرالي</button><button aria-pressed="false" data-k="eur">اليورو</button><button aria-pressed="false" data-k="crypto">البيتكوين</button></div></div>
   <div class="ngrid">
    <div class="nscreen ar" dir="rtl"><div class="nhead"><b>شاشة الأخبار العالمية</b><small id="nUpd">بيحمّل…</small></div><ul class="nlist" id="nlist"></ul><div class="nsbody" id="nsbody" hidden></div></div>
    <div class="cal"><h3>This week's calendar</h3><div id="calendar" style="height:calc(100% - 46px)"></div></div>
@@ -553,6 +563,7 @@ tv('tape', 'ticker-tape', {...base, symbols: [
   {proName: GOLD, title: 'Gold'}, {proName: 'BINANCE:BTCUSDT', title: 'Bitcoin'}, {proName: 'FX:EURUSD', title: 'EUR/USD'},
   {proName: 'OANDA:XAGUSD', title: 'Silver'}, {proName: 'BINANCE:ETHUSDT', title: 'Ethereum'},
   {proName: 'FX:GBPUSD', title: 'GBP/USD'}, {proName: 'FX:USDJPY', title: 'USD/JPY'}], showSymbolLogo: true, displayMode: 'adaptive'});
+tv('eurQuote', 'mini-symbol-overview', {...base, symbol: 'FX:EURUSD', autosize: true, dateRange: '1D', chartOnly: false, noTimeScale: true, trendLineColor: '#1f4fa8', underLineColor: 'rgba(31,79,168,.15)', underLineBottomColor: 'rgba(31,79,168,0)'});
 tv('goldQuote', 'mini-symbol-overview', {...base, symbol: GOLD, autosize: true, dateRange: '1D', chartOnly: false, noTimeScale: true, trendLineColor: '#b8862b', underLineColor: 'rgba(243,213,138,.35)', underLineBottomColor: 'rgba(243,213,138,0)'});
 const ta = (id, h) => tv(id, 'technical-analysis', {...base, ...ar, symbol: GOLD, interval: '15m', width: '100%', height: h, showIntervalTabs: true, displayMode: 'single'});
 ta('goldTA', 440); ta('goldTA2', 420);
@@ -601,7 +612,9 @@ function setTicker(items) { // fed by the news screen (section 12)
 
 /* 5. Bitcoin live feed (Binance) */
 const REST = ['https://data-api.binance.vision', 'https://api.binance.com'];
-const WSS = ['wss://data-stream.binance.vision/stream?streams=btcusdt@trade/btcusdt@ticker', 'wss://stream.binance.com:9443/stream?streams=btcusdt@trade/btcusdt@ticker'];
+const STREAMS = 'btcusdt@trade/btcusdt@ticker/paxgusdt@bookTicker/eurusdt@bookTicker/usdcusdt@bookTicker';
+const WSS = ['wss://data-stream.binance.vision/stream?streams=' + STREAMS, 'wss://stream.binance.com:9443/stream?streams=' + STREAMS];
+const BOOK = {};   // live mid prices from the order book: PAXGUSDT, EURUSDT, USDCUSDT
 const st = {px: null, prev: null, open24: null, chgPct: null, lastT: 0, lat: null, spark: []};
 async function api(path) {
   for (const b of REST) { try { const r = await fetch(b + path); if (r.ok) return await r.json(); } catch (e) {} }
@@ -616,6 +629,7 @@ function connect() {
     const m = JSON.parse(ev.data), d = m.data || m;
     if (d.e === 'trade') tick(+d.p, d.T);
     else if (d.e === '24hrTicker') { st.open24 = +d.o; st.chgPct = +d.P; }
+    else if (d.s && d.b && d.a) bookTick(d.s, (+d.b + +d.a) / 2);
   };
   ws.onclose = () => { if (!opened) wsi++; retry(); };
   ws.onerror = () => { try { ws.close(); } catch (e) {} };
@@ -945,6 +959,7 @@ const LOCAL = /عيار|الصاغة|مصنعية|سعر الذهب اليوم �
 const TAGS = [
   ['gold', 'الدهب', /ذهب|الذهب|المعدن الأصفر|المعادن النفيسة|xau/i],
   ['usd', 'الدولار والفيدرالي', /الدولار|الفيدرالي|الفدرالي|الفائدة|باول|التضخم|الوظائف|البطالة|عوائد|السندات|الخزانة|مؤشر أسعار|الناتج المحلي/],
+  ['eur', 'اليورو', /اليورو|المركزي الأوروبي|لاغارد/],
   ['crypto', 'البيتكوين', /بيتكوين|بتكوين|كريبتو|المشفرة|الرقمية|إيثريوم|ايثريوم|btc|bitcoin/i],
   ['geo', 'جيوسياسي', /الحرب|إيران|روسيا|أوكرانيا|الصين|ترامب|رسوم|عقوبات|النفط|أوبك/]
 ];
@@ -990,42 +1005,72 @@ $('ntabs').onclick = e => { const b = e.target.closest('button'); if (!b) return
 loadNews(); setInterval(loadNews, 120000);
 setInterval(() => { if (NEWS.length) renderNews(); }, 60000);
 
-/* 13. Gold live price for signals (world spot, gold-api.com) and candles (PAXG on Binance, shifted onto spot) */
-const G = {spot: null, t: 0, pax: null, paxT: 0};
+/* 13. Live gold and EUR/USD, every second.
+   Gold = PAXG order-book mid on Binance (streams on every change) + offset to world spot (gold-api.com, which re-prints about every 30s).
+   EUR/USD = EURUSDT mid / USDCUSDT mid on Binance (USDC tracks the dollar closer than USDT). */
+const G = {spot: null, spotAt: null, t: 0, off: null, live: null, liveT: 0};
+const E = {live: null, liveT: 0, k: null};
+function bookTick(sym, mid) {
+  if (!(mid > 0)) return;
+  BOOK[sym] = {p: mid, t: Date.now()};
+  if (sym === 'PAXGUSDT' && G.off != null) { G.live = mid + G.off; G.liveT = Date.now(); }
+  if ((sym === 'EURUSDT' || sym === 'USDCUSDT') && BOOK.EURUSDT && BOOK.USDCUSDT) { E.k = 1 / BOOK.USDCUSDT.p; E.live = BOOK.EURUSDT.p * E.k; E.liveT = Date.now(); }
+}
 async function goldSpot() {
-  try { const r = await fetch('https://api.gold-api.com/price/XAU'); const j = await r.json(); if (j && +j.price > 0) { G.spot = +j.price; G.t = Date.now(); } } catch (e) {}
+  try {
+    const r = await fetch('https://api.gold-api.com/price/XAU'); const j = await r.json();
+    if (j && +j.price > 0) {
+      G.t = Date.now();
+      const pb = BOOK.PAXGUSDT, fresh = pb && Date.now() - pb.t < 10000;
+      if (j.updatedAt !== G.spotAt || (G.off == null && fresh)) {   // new spot print: re-anchor PAXG onto it
+        G.spot = +j.price; G.spotAt = j.updatedAt;
+        if (fresh) { G.off = G.spot - pb.p; G.live = pb.p + G.off; G.liveT = Date.now(); }
+        else if (G.live == null) { G.live = G.spot; G.liveT = Date.now(); }
+      }
+    }
+  } catch (e) {}
 }
-async function paxPx() {
-  try { const j = await api('/api/v3/ticker/price?symbol=PAXGUSDT'); if (+j.price > 0) { G.pax = +j.price; G.paxT = Date.now(); } } catch (e) {}
+async function bookPoll() {   // safety net: if the stream is quiet for a second, read the book directly
+  const need = ['PAXGUSDT', 'EURUSDT', 'USDCUSDT'].filter(x => !BOOK[x] || Date.now() - BOOK[x].t > 1200);
+  if (!need.length) return;
+  try { const j = await api('/api/v3/ticker/bookTicker?symbols=' + encodeURIComponent(JSON.stringify(need))); for (const x of j) bookTick(x.symbol, (+x.bidPrice + +x.askPrice) / 2); } catch (e) {}
 }
-const goldOff = () => G.spot != null && G.pax != null && Date.now() - G.t < 30000 && Date.now() - G.paxT < 30000 ? G.spot - G.pax : null;
-goldSpot(); paxPx(); setInterval(goldSpot, 2000); setInterval(paxPx, 5000);
+const goldOff = () => G.off != null && Date.now() - G.t < 120000 ? G.off : null;
+bookPoll(); setInterval(bookPoll, 1000); setTimeout(goldSpot, 600); setInterval(goldSpot, 3000);
+const ageTxt = t => { if (!t) return '—'; const a = (Date.now() - t) / 1000; return a < 1 ? 'now' : a.toFixed(0) + 's ago'; };
+let lastG = null, lastE = null;
+setInterval(() => {
+  if (G.live != null) { const el = $('goldPx'); el.textContent = '$' + fmt(G.live); if (lastG != null && lastG !== G.live) { el.classList.toggle('up', G.live > lastG); el.classList.toggle('dn', G.live < lastG); } lastG = G.live; }
+  if (E.live != null) { const el = $('eurPx'); el.textContent = E.live.toFixed(5); if (lastE != null && lastE !== E.live) { el.classList.toggle('up', E.live > lastE); el.classList.toggle('dn', E.live < lastE); } lastE = E.live; }
+  $('goldAge').textContent = ageTxt(G.liveT); $('eurAge').textContent = ageTxt(E.liveT);
+}, 250);
 
 /* 14. Signal engine: 15-minute trend + momentum, filtered by the 1-hour trend, levels from ATR */
 const SA = {
-  gold: {ar: 'الدهب', pair: 'XAU/USD', sym: 'PAXGUSDT', d: 2, px: () => (Date.now() - G.t < 30000 ? G.spot : null), off: goldOff, open: () => sessions().fxOpen},
-  btc: {ar: 'البيتكوين', pair: 'BTC/USD', sym: 'BTCUSDT', d: 0, px: () => st.px, off: () => 0, open: () => true}
+  gold: {ar: 'الدهب', pair: 'XAU/USD', sym: 'PAXGUSDT', d: 2, px: () => (Date.now() - G.liveT < 15000 ? G.live : null), off: goldOff, open: () => sessions().fxOpen},
+  btc: {ar: 'البيتكوين', pair: 'BTC/USD', sym: 'BTCUSDT', d: 0, px: () => st.px, off: () => 0, open: () => true},
+  eur: {ar: 'اليورو', pair: 'EUR/USD', sym: 'EURUSDT', d: 5, px: () => (Date.now() - E.liveT < 15000 ? E.live : null), off: () => (E.k ? 0 : null), scale: () => E.k, open: () => sessions().fxOpen}
 };
-const SK = {gold: {}, btc: {}};
+const SK = {gold: {}, btc: {}, eur: {}};
 async function loadSK(key) {
   const a = SA[key];
   for (const tf of ['5m', '15m', '1h', '4h']) {
     try { const j = await api('/api/v3/klines?symbol=' + a.sym + '&interval=' + tf + '&limit=' + (tf === '1h' ? 300 : 200)); SK[key][tf] = j.map(x => ({t: x[0], o: +x[1], h: +x[2], l: +x[3], c: +x[4], ct: x[6]})); } catch (e) {}
   }
 }
-function loadSigData() { loadSK('gold'); loadSK('btc'); loadUsd(); }
+function loadSigData() { loadSK('gold'); loadSK('btc'); loadSK('eur'); loadUsd(); }
 const USDK = {h1: null};
 async function loadUsd() { // EUR/USD 1h as the live dollar gauge: euro up = dollar weak
   try { const j = await api('/api/v3/klines?symbol=EURUSDT&interval=1h&limit=120'); USDK.h1 = j.map(x => ({c: +x[4], ct: x[6]})).filter(c => c.ct < Date.now()); } catch (e) {}
 }
 loadSigData(); setInterval(loadSigData, 30000);
-const shift = (k, o) => k.map(c => ({t: c.t, ct: c.ct, o: c.o + o, h: c.h + o, l: c.l + o, c: c.c + o}));
+const shift = (k, o, m = 1) => k.map(c => ({t: c.t, ct: c.ct, o: (c.o + o) * m, h: (c.h + o) * m, l: (c.l + o) * m, c: (c.c + o) * m}));
 const closed = k => k.filter(c => c.ct < Date.now());
 const ld = key => { try { return JSON.parse(localStorage.getItem('kz_sig_' + key)) || null; } catch (e) { return null; } };
 const sv = (key, v) => { try { localStorage.setItem('kz_sig_' + key, JSON.stringify(v)); } catch (e) {} };
 const lh = key => { try { return JSON.parse(localStorage.getItem('kz_hist_' + key)) || []; } catch (e) { return []; } };
 const pushH = (key, h) => { const a = [h, ...lh(key)].slice(0, 6); try { localStorage.setItem('kz_hist_' + key, JSON.stringify(a)); } catch (e) {} };
-const SIGS = {gold: ld('gold'), btc: ld('btc')}, VIEW = {gold: null, btc: null};
+const SIGS = {gold: ld('gold'), btc: ld('btc'), eur: ld('eur')}, VIEW = {gold: null, btc: null, eur: null};
 /* 14b. Expert readings: price, market (4h trend, dollar, levels, session) and news */
 const nz = t => String(t).replace(/[إأآ]/g, 'ا').replace(/ة\b/g, 'ه');
 const RX = {
@@ -1034,6 +1079,7 @@ const RX = {
   gold: /ذهب|المعدن الاصفر|المعادن النفيس/, btc: /بيتكوين|بتكوين|العملات المشفر|الكريبتو/,
   usd: /الدولار الامريكي|مؤشر الدولار|الدولار(?! الكندي| الاسترالي| النيوزيلندي)|عوائد|السندات|الخزانه/,
   fx: /^(اليورو|الجنيه الاسترليني|الاسترليني|الين|الدولار الكندي|الدولار الاسترالي|الفرنك)/,
+  eur: /اليورو|المركزي الاوروبي|لاغارد|منطقه اليورو/, fed: /الفيدرالي|الفدرالي|الامريكي|الاميركي|باول/,
   hike: /رفع (اسعار )?الفائده|تشديد/, cut: /خفض (اسعار )?الفائده|تيسير/,
   geo: /حرب|هجوم|استهداف|تصعيد|صواريخ|ضربه|توتر|غزو/,
   out: /تدفقات خارج|التدفقات الخارج|تدفقات خروج|نزوح|خروج صناديق/, in: /تدفقات داخل|تدفقات ايجابي/, hack: /اختراق منصه|قرصنه|سرقه/
@@ -1054,6 +1100,10 @@ function newsRead(key) { // headlines of the last 6 hours, newer ones count more
     if (key === 'gold') {
       if (RX.gold.test(t)) w = hdir(t, RX.gold); else if (RX.usd.test(t) && !RX.btc.test(t)) w = -hdir(t, RX.usd); else if (RX.fx.test(t)) w = 0.5 * hdir(t, RX.fx);
       if (RX.hike.test(t)) w -= 0.7; if (RX.cut.test(t)) w += 0.7; if (RX.geo.test(t) && !RX.btc.test(t)) w += 0.7;
+    } else if (key === 'eur') {
+      if (RX.btc.test(t) || RX.gold.test(t)) continue;
+      if (RX.eur.test(t)) w = hdir(t, RX.eur); else if (RX.usd.test(t)) w = -hdir(t, RX.usd);
+      if (RX.hike.test(t) || RX.cut.test(t)) { const sg = RX.hike.test(t) ? 1 : -1; if (RX.eur.test(t)) w += 0.7 * sg; else if (RX.fed.test(t)) w -= 0.7 * sg; }
     } else {
       if (RX.btc.test(t)) { w = hdir(t, RX.btc); if (RX.out.test(t)) w -= 0.7; if (RX.in.test(t)) w += 0.7; if (RX.hack.test(t)) w -= 1; }
       else if (RX.usd.test(t)) w = -0.5 * hdir(t, RX.usd);
@@ -1083,7 +1133,7 @@ function marketRead(key, px, k1, c4) {
   const b4 = c4 ? c4.bias : 'neu', L = levels(k1, px), U = key === 'gold' ? usdRead() : {sc: 0, txt: ''};
   if (!(L.res > px)) L.res = Infinity; if (!(L.sup < px)) L.sup = -Infinity;   // new high or low: nothing in the way
   const sc = (b4 === 'bull' ? 1 : b4 === 'bear' ? -1 : 0) + U.sc;
-  const u = new Date().getUTCHours(), asia = key === 'gold' && (u >= 22 || u < 7);
+  const u = new Date().getUTCHours(), asia = key !== 'btc' && (u >= 22 || u < 7);
   const d = SA[key].d;
   const txt = 'فريم 4 ساعات ' + BN[b4] + (U.txt ? ' · ' + U.txt : '') + ' · ' + (isFinite(L.sup) ? 'دعم ' + f(L.sup, d) : 'مفيش دعم قريب') + ' و' + (isFinite(L.res) ? 'مقاومة ' + f(L.res, d) : 'مفيش مقاومة قريبة') + (asia ? ' · جلسة آسيا: الحركة أهدى' : '');
   return {b4, U, sup: L.sup, res: L.res, sc, txt};
@@ -1103,10 +1153,10 @@ function closeSig(key, why, px) {
   SIGS[key] = null; sv(key, null);
 }
 function evalSig(key) {
-  const a = SA[key], k = SK[key], px = a.px(), off = a.off();
+  const a = SA[key], k = SK[key], px = a.px(), off = a.off(), mul = a.scale ? a.scale() || 1 : 1;
   const v = {key, px, state: 'load'};
   if (px == null || off == null || !k['15m'] || !k['1h'] || !k['5m']) { VIEW[key] = v; return; }
-  const k15 = closed(shift(k['15m'], off)), k1 = closed(shift(k['1h'], off)), k5 = closed(shift(k['5m'], off));
+  const k15 = closed(shift(k['15m'], off, mul)), k1 = closed(shift(k['1h'], off, mul)), k5 = closed(shift(k['5m'], off, mul));
   const c15 = analyze(k15.map(c => ({...c})), k15.at(-1).c), c1 = analyze(k1.map(c => ({...c})), k1.at(-1).c);
   if (!c15 || !c1) { VIEW[key] = v; return; }
   const A = c15.A, barT = k15.at(-1).ct;
@@ -1114,10 +1164,10 @@ function evalSig(key) {
   if (c15.sc >= 2 && c1.sc >= 1 && c15.r < 72) rule = 'buy';
   else if (c15.sc <= -2 && c1.sc <= -1 && c15.r > 28) rule = 'sell';
   const prule = rule;
-  const k4 = k['4h'] ? closed(shift(k['4h'], off)) : null;
+  const k4 = k['4h'] ? closed(shift(k['4h'], off, mul)) : null;
   const c4 = k4 && k4.length >= 60 ? analyze(k4.map(c => ({...c})), k4.at(-1).c) : null;
   const M = marketRead(key, px, k1, c4), N = newsRead(key);
-  const e0 = k15.at(-1).c, d0 = Math.max(1.5 * A, e0 * 0.0015), lim = key === 'gold' ? 2 : 1;
+  const e0 = k15.at(-1).c, d0 = Math.max(1.5 * A, e0 * (key === 'eur' ? 0.0012 : 0.0015)), lim = key === 'gold' ? 2 : 1;
   let block = '';
   if (rule === 'buy') {
     if (N.sc <= -1.5) block = 'السعر بيقول شراء، بس الأخبار ضده دلوقتي. ' + N.txt;
@@ -1180,10 +1230,11 @@ function renderSig(key) {
   const a = SA[key], v = VIEW[key], el = $('sc-' + key), d = a.d;
   if (!v) return;
   const hist = lh(key);
-  const histH = hist.length ? '<ul class="hist">' + hist.slice(0, 4).map(h => '<li><span>' + (h.side === 'buy' ? 'شراء' : 'بيع') + ' من <span class="num">' + f(h.entry, d) + '</span> · ' + h.why + '</span><b class="num ' + (h.pl >= 0 ? 'w' : 'l') + '">' + (h.pl >= 0 ? '+' : '') + f(h.pl, d) + '$</b></li>').join('') + '</ul>' : '';
+  const u = x => key === 'eur' ? (x >= 0 ? '+' : '') + (x * 10000).toFixed(1) + ' نقطة' : (x >= 0 ? '+' : '') + f(x, d) + '$';
+  const histH = hist.length ? '<ul class="hist">' + hist.slice(0, 4).map(h => '<li><span>' + (h.side === 'buy' ? 'شراء' : 'بيع') + ' من <span class="num">' + f(h.entry, d) + '</span> · ' + h.why + '</span><b class="num ' + (h.pl >= 0 ? 'w' : 'l') + '">' + u(h.pl) + '</b></li>').join('') + '</ul>' : '';
   const head = '<div class="sch"><h3>' + a.ar + ' <small style="font:600 13px Manrope;color:var(--mut)">' + a.pair + '</small></h3><span class="lp num">' + (v.px != null ? f(v.px, d) : '—') + '</span></div>';
   if (v.state === 'load') { el.innerHTML = head + '<div class="act wait">بيحسب…</div><p class="now">مستني السعر اللحظي والشموع.</p>'; return; }
-  if (v.state === 'closed') { el.innerHTML = head + '<div class="act wait">السوق مقفول</div><p class="now">سوق الدهب بيفتح الأحد الساعة 12 بالليل بتوقيت القاهرة تقريبا. مفيش توصيات جديدة لحد ما يفتح.</p>' + histH; return; }
+  if (v.state === 'closed') { el.innerHTML = head + '<div class="act wait">السوق مقفول</div><p class="now">سوق ' + a.ar + ' بيفتح الأحد الساعة 12 بالليل بتوقيت القاهرة تقريبا. مفيش توصيات جديدة لحد ما يفتح.</p>' + histH; return; }
   if (v.state === 'wait') {
     el.innerHTML = head + '<div class="act wait">استنى، مفيش دخول دلوقتي</div>' +
       '<div class="lv"><div class="tp"><span>شراء لو اخترق</span><b>' + f(v.hi, d) + '</b></div><div class="sl"><span>بيع لو كسر</span><b>' + f(v.lo, d) + '</b></div><div><span>اتجاه 15 دقيقة</span><b class="ar" style="font-family:Alexandria">' + BN[v.c15.bias] + '</b></div><div><span>اتجاه الساعة</span><b class="ar" style="font-family:Alexandria">' + BN[v.c1.bias] + '</b></div></div>' +
@@ -1196,11 +1247,11 @@ function renderSig(key) {
   let note = v.state === 'exit' ? (s.exit.why || 'السوق بيقلب ضد الصفقة.') + ' اقفل أو خد اللي كسبته.' : s.be ? 'الهدف الأول اتضرب. خد جزء من الربح، والوقف بقى على سعر الدخول.' : late ? 'السعر بعد عن الدخول. لو لسه مادخلتش، استنى رجوع قرب ' + f(s.entry, d) + '.' : (up ? 'ادخل شراء قرب ' : 'ادخل بيع قرب ') + f(s.entry, d) + '، والوقف والهدف تحت.';
   el.innerHTML = head + act +
     '<div class="lv"><div><span>الدخول</span><b>' + f(s.entry, d) + '</b></div><div class="sl"><span>' + (s.be ? 'الوقف (على الدخول)' : 'وقف الخسارة') + '</span><b>' + f(s.sl, d) + '</b></div><div class="tp"><span>الهدف 1</span><b>' + f(s.tp1, d) + '</b></div><div class="tp"><span>الهدف 2</span><b>' + f(s.tp2, d) + '</b></div></div>' +
-    '<p class="now">' + note + '</p><p class="now">السعر دلوقتي <span class="num">' + f(v.px, d) + '</span> · الصفقة <span class="pl num ' + (pl >= 0 ? 'up' : 'dn') + '">' + (pl >= 0 ? '+' : '') + f(pl, d) + '$</span> للوحدة</p>' +
+    '<p class="now">' + note + '</p><p class="now">السعر دلوقتي <span class="num">' + f(v.px, d) + '</span> · الصفقة <span class="pl num ' + (pl >= 0 ? 'up' : 'dn') + '">' + u(pl) + '</span>' + (key === 'eur' ? '' : ' للوحدة') + '</p>' +
     readsH(v, d) +
     '<div class="sfoot"><span>اتطلعت ' + cairoHM(s.t) + ' · فريم 15 دقيقة</span>' + (s.conf ? '<span>ثقة الإشارة: ' + s.conf + '</span>' : '') + '</div>' + histH;
 }
-function sigLoop() { for (const k of ['gold', 'btc']) { try { evalSig(k); renderSig(k); } catch (e) {} } }
+function sigLoop() { for (const k of ['gold', 'btc', 'eur']) { try { evalSig(k); renderSig(k); } catch (e) {} } }
 setInterval(sigLoop, 1000);
 
 connect();
