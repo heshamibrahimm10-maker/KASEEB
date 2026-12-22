@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaseeb</title>
+<meta name="claude:search" content="A luxury trading website for gold and bitcoin with live prices, a breaking news ticker, a live news column and an agent that reads technical indicators and builds a daily plan. Light ivory and white with fine gold lines, large serif headlines and a gold K logo built from a candle and a rising arrow. Similar to a private-bank market desk or trading signals site.">
+<meta name="description" content="Kaseeb: live gold and bitcoin prices, breaking news, and an agent that reads the market and builds your daily plan.">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kaseeb">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://data-stream.binance.vision"><link rel="preconnect" href="https://s3.tradingview.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Manrope:wght@400;500;600;700&family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8f"/><stop offset="1" stop-color="#b8862b"/></linearGradient>
+  <symbol id="logo" viewBox="0 0 120 120">
+   <rect x="2" y="2" width="116" height="116" rx="30" fill="#0b1220"/>
+   <rect x="2.5" y="2.5" width="115" height="115" rx="29.5" fill="none" stroke="url(#g1)" stroke-opacity=".55"/>
+   <line x1="41" y1="22" x2="41" y2="98" stroke="url(#g1)" stroke-width="3" stroke-linecap="round"/>
+   <rect x="32" y="32" width="18" height="56" rx="4" fill="url(#g1)"/>
+   <path d="M56 64 L84 36" stroke="url(#g1)" stroke-width="10" stroke-linecap="round"/>
+   <path d="M70 28 L94 26 L92 50 Z" fill="url(#g1)"/>
+   <path d="M63 71 L88 94" stroke="#9c7a34" stroke-width="10" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+ </defs>
+</svg>
+
+<div id="intro" aria-hidden="true"><div><svg class="lg"><use href="#logo"/></svg><p>KASEEB<span>GOLD · BITCOIN</span></p></div></div>
+
+<div id="gate" class="gate">
+ <form id="gateForm" class="gatebox" autocomplete="on">
+  <svg class="glogo"><use href="#logo"/></svg>
+  <h2>Sign in</h2>
+  <p class="gsub">KASEEB members only</p>
+  <label for="gUser">Username</label>
+  <input id="gUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+  <label for="gPass">Password</label>
+  <input id="gPass" name="password" type="password" autocomplete="current-password" required>
+  <p class="gerr" id="gErr" role="alert"></p>
+  <button class="btn ink" id="gBtn" type="submit">Sign in</button>
+ </form>
+</div>
+
+<header>
+ <div class="wrap top">
+  <a class="brand" href="#top" aria-label="Kaseeb"><svg><use href="#logo"/></svg><span><b>KASEEB</b><small>GOLD · BITCOIN</small></span></a>
+  <nav aria-label="Sections"><a href="#prices">Prices</a><a href="#news">News</a><a href="#agent">Agent</a><a href="#board">Board</a><a href="#chart">Chart</a><a href="#signals">Signals</a><a href="#academy">Academy</a></nav>
+  <div class="who" id="who" hidden><span class="wn" id="whoName"></span><span class="wr" id="whoRole"></span><button type="button" id="signOut">Sign out</button></div>
+  <button type="button" class="btn line" id="signIn" hidden>Sign in</button>
+  <a class="btn gold" id="waTop" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg><span>WhatsApp signals</span></a>
+ </div>
+ <div class="mnav" aria-label="Sections"><a href="#prices">Prices</a><a href="#news">News</a><a href="#agent">Agent</a><a href="#board">Board</a><a href="#chart">Chart</a><a href="#signals">Signals</a><a href="#academy">Academy</a></div>
+ <div id="newsbar" dir="rtl" role="region" aria-label="Breaking news"><div class="tag"><i></i>عاجل</div><div id="marq"><div class="track" id="track"></div></div></div>
+</header>
+
+<div class="tape" id="tape"></div>
+
+<main id="top">
+<section class="hero" id="prices">
+ <div class="wrap">
+  <div class="eyebrow">Live market desk</div>
+  <h1>Gold and Bitcoin, <em class="foil">live to the tick.</em></h1>
+  <p class="lead">Prices straight from the source, breaking news as it lands, and an agent that reads the market and builds your plan for the day.</p>
+  <div class="cta"><a class="btn ink" href="#agent">Today's plan</a><a class="btn line" href="#news">Live news</a><a class="btn gold" id="install" href="#">Install the app</a></div>
+  <p class="ios" id="iosHint">On iPhone: tap Share, then Add to Home Screen to install it as an app.</p>
+  <div class="quotes">
+   <div class="q" id="btcCard">
+    <div class="qh"><span class="sym">Bitcoin</span><span>BTC / USDT</span><span class="live" style="margin-inline-start:auto"><i class="dot"></i>Live</span></div>
+    <div class="big" id="btcPx">—</div>
+    <div class="chg num" id="btcChg">&nbsp;</div>
+    <svg class="spark" id="btcSpark" preserveAspectRatio="none"></svg>
+    <div class="meta"><span>Source <b>Binance</b> · every trade</span><span>Updated <b class="num" id="btcAge">—</b></span></div>
+   </div>
+   <div class="q" id="goldCard">
+    <div class="qh"><span class="sym">Gold</span><span id="goldSym">XAU / USD</span><span class="live" style="margin-inline-start:auto"><i class="dot"></i>Live</span></div>
+    <div class="tvbox" id="goldQuote"></div>
+    <div class="meta"><span>Source <b id="goldSrc">Vantage</b> via TradingView · live stream</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band news" id="news">
+ <div class="wrap">
+  <div class="sh"><div><div class="eyebrow">Breaking</div><h2>Live news</h2></div>
+   <div class="seg" id="ntabs"><button aria-pressed="true" data-k="all">All markets</button><button aria-pressed="false" data-k="gold">Gold</button><button aria-pressed="false" data-k="crypto">Crypto</button></div></div>
+  <div class="ngrid">
+   <div class="nsbody" id="nsbody"></div>
+   <div class="cal"><h3>This week's calendar</h3><div id="calendar" style="height:calc(100% - 46px)"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band agent" id="agent">
+ <div class="wrap">
+  <div class="sh"><div><div class="eyebrow">Your market agent</div><h2>The Agent</h2><p>Reads the market from the same live prices: trend, momentum, support and resistance, then tells you what to do and what to avoid. Technical-indicator signals, not a profit guarantee.</p></div></div>
+  <div class="agrid">
+   <div>
+    <p class="hello" id="hello">Hello</p>
+    <p class="sub" id="today"></p>
+    <div class="sessions" id="sess"></div>
+    <div class="desknote ar" dir="rtl" id="deskNote" hidden>
+     <h4>ملاحظة هشام النهارده</h4>
+     <p id="noteBody">مفيش ملاحظة لسه.</p>
+     <div id="noteEdit" hidden><label for="noteTa" style="position:absolute;width:1px;height:1px;overflow:hidden">ملاحظة اليوم</label><textarea id="noteTa" rows="3" placeholder="اكتب ملاحظتك لخالد عن السوق النهارده"></textarea><button type="button" class="btn ink" id="noteSave">احفظ الملاحظة</button><span class="saved" id="noteMsg"></span></div>
+    </div>
+    <div class="arow"><h3>Bitcoin</h3><div class="tf" id="tfs"><button data-tf="15m">15m</button><button data-tf="1h" aria-pressed="true">1H</button><button data-tf="4h">4H</button><button data-tf="1d">1D</button></div></div>
+    <div class="biasrow"><span class="bias neu" id="biasTag" dir="rtl">بيحسب…</span><div class="meter" aria-hidden="true"><i id="meterDot" style="left:50%"></i></div></div>
+    <div class="kv">
+     <div><span>Price</span><b id="aPx">—</b></div>
+     <div><span>RSI 14</span><b id="aRsi">—</b></div>
+     <div><span>Support</span><b id="aSup">—</b></div>
+     <div><span>Resistance</span><b id="aRes">—</b></div>
+    </div>
+    <div dir="rtl" class="ar">
+     <ul class="why" id="why"></ul>
+     <div class="plan"><h4 id="planT">خطة النهارده</h4><div id="planB"></div></div>
+     <div class="dd"><div class="do"><b>اعمل</b><ul id="doL"></ul></div><div class="dont"><b>ماتعملش</b><ul id="dontL"></ul></div></div>
+    </div>
+    <p class="src">Computed in your browser from real Binance BTC/USDT candles plus the live price.</p>
+   </div>
+   <div class="gold3">
+    <h3>Gold</h3>
+    <p class="sub">Technical rating on the same gold price shown above (<span id="goldSrc2">Vantage XAU/USD</span>), computed live by TradingView. Pick your timeframe above the gauge.</p>
+    <div class="gauge" id="goldTA"></div>
+    <div class="chat ar" id="chat" dir="rtl" aria-label="Chat with the agent">
+     <div class="chathead"><svg><use href="#logo"/></svg>وكيل KASEEB</div>
+     <div class="msgs" id="msgs" aria-live="polite"></div>
+     <div class="chips" id="chips"></div>
+     <form id="cf"><label for="ci" style="position:absolute;width:1px;height:1px;overflow:hidden">اسأل الوكيل</label><input id="ci" autocomplete="off" placeholder="اسأل الوكيل: أشتري بيتكوين؟"><button>ابعت</button></form>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="board">
+ <div class="wrap">
+  <div class="sh"><div><div class="eyebrow">Every timeframe</div><h2>Signal board</h2><p>Bitcoin bias on every timeframe, updating with each price move. For gold: TradingView's rating on the same Vantage feed.</p></div></div>
+  <div class="two">
+   <table><thead><tr><th>Timeframe</th><th>Bias</th><th>RSI</th><th>Above 200 MA</th></tr></thead><tbody id="tbl"></tbody></table>
+   <div id="goldTA2" style="height:420px"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band chartband" id="chart">
+ <div class="wrap">
+  <div class="sh"><div><div class="eyebrow">Charts</div><h2>Live chart</h2><p>Same price sources, with RSI and moving averages.</p></div><div class="seg" id="ctabs"><button aria-pressed="true" data-s="gold">Gold</button><button aria-pressed="false" data-s="btc">Bitcoin</button></div></div>
+  <div class="chartbox" id="chartBox"></div>
+ </div>
+</section>
+
+<section class="band" id="signals">
+ <div class="wrap">
+  <div class="sig ar" dir="rtl" style="max-width:760px">
+   <div class="eyebrow">WhatsApp</div>
+   <h2>التوصيات</h2>
+   <p>التوصيات بتنزل على الواتساب أول بأول: دخول، وقف خسارة، وهدف. اشترك وهتوصلك.</p>
+   <form class="sigform" id="sigForm" hidden>
+    <h4>توصية جديدة</h4>
+    <div class="fgrid">
+     <label>الأصل<select id="fAsset"><option value="XAU/USD">XAU/USD دهب</option><option value="BTC/USD">BTC/USD بيتكوين</option></select></label>
+     <label>الاتجاه<select id="fSide"><option value="buy">شراء</option><option value="sell">بيع</option></select></label>
+     <label>دخول<input id="fEntry" type="number" step="any" inputmode="decimal" required></label>
+     <label>وقف خسارة<input id="fSl" type="number" step="any" inputmode="decimal" required></label>
+     <label>هدف<input id="fTp" type="number" step="any" inputmode="decimal" required></label>
+     <label class="full">ملاحظة<input id="fNote" maxlength="200" placeholder="اختياري"></label>
+    </div>
+    <button class="btn gold" type="submit">انشر التوصية</button><span class="saved" id="sigMsg"></span>
+   </form>
+   <div class="sigs" id="sigList"></div>
+   <a class="btn gold" id="waSub" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>اشترك في توصيات الواتساب</a>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="academy" style="padding-top:0">
+ <div class="wrap">
+  <div class="sh"><div><div class="eyebrow">Learn to trade</div><h2>Kaseeb Academy</h2><p>Hands-on MT5 training, from your first trade to your own trading plan. Book on WhatsApp.</p></div></div>
+  <div class="cards" id="courses"></div>
+ </div>
+</section>
+
+<section class="band contact">
+ <div class="wrap cgrid">
+  <div><h2>Talk to us on <span class="foil">WhatsApp</span></h2><p>Signals, training, or a market question: <span class="num">+20 111 763 0600</span></p></div>
+  <a class="btn gold" id="waC" href="#" target="_blank" rel="noopener" style="min-height:54px;padding:0 28px;font-size:16px"><svg><use href="#wa"/></svg>Start the chat</a>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap row"><span><b style="color:var(--ink);font-family:'Bodoni Moda',serif;letter-spacing:.18em">KASEEB</b> © <span class="num" id="yr"></span></span><span>For education and information only, not financial advice. Trading carries high risk.</span></div></footer>
+
+<script src="assets/js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
