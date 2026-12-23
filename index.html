@@ -921,7 +921,7 @@ $('instX').onclick = () => { $('instBar').hidden = true; try { localStorage.setI
 window.addEventListener('appinstalled', () => { $('instBar').hidden = true; });
 if (!standalone && !isIOS) setTimeout(showInst, 4000);
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(r => setInterval(() => r.update().catch(() => {}), 300000)).catch(() => {});
-const APP_V = 'kaseeb-11';   // every device checks for a newer version and reloads, so all screens stay the same
+const APP_V = 'kaseeb-12';   // every device checks for a newer version and reloads, so all screens stay the same
 async function verCheck() { try { const t = await (await fetch('./index.html', {cache: 'no-store'})).text(); const m = t.match(/const APP_V = '([^']+)'/); if (m && m[1] !== APP_V && !document.querySelector('input:focus,textarea:focus')) location.reload(); } catch (e) {} }
 if (location.protocol === 'https:') { setInterval(verCheck, 180000); document.addEventListener('visibilitychange', () => { if (!document.hidden) verCheck(); }); }
 
@@ -1193,10 +1193,10 @@ function hdir(t, rx) { // direction word closest to the subject (e.g. «صعود
   for (const [r, v] of [[RX.up, 1], [RX.dn, -1]]) for (const x of t.matchAll(g(r))) { const dd = Math.abs(x.index - at); if (dd < dist) { dist = dd; best = v; } }
   return dist <= 40 ? best : 0;
 }
-function newsRead(key) { // headlines of the last 6 hours, newer ones count more
-  let sc = 0, top = null, n = 0, wait = false;
-  for (const it of NEWS) {
-    const age = (Date.now() - it.at) / 3600000; if (age > 6) continue;
+function newsRead(key, T0) { // headlines of the last 6 hours (before T0), newer ones count more
+  let sc = 0, top = null, n = 0, wait = false; const T = T0 || Date.now();
+  for (const it of (typeof SNEWS !== 'undefined' && SNEWS ? SNEWS : NEWS)) {
+    const age = (T - it.at) / 3600000; if (age > 6 || age < 0) continue;
     const t = nz(it.t); if (/^(سهم|اسهم)/.test(t)) continue;
     let w = 0;
     if (key === 'gold') {
@@ -1225,18 +1225,18 @@ function newsRead(key) { // headlines of the last 6 hours, newer ones count more
   if (wait) txt += ' · السوق مستني بيانات مهمة، خلي بالك من الحركة المفاجئة.';
   return {sc, bias, txt};
 }
-function usdRead() {
-  const k = USDK.h1; if (!k || k.length < 60) return {sc: 0, txt: 'الدولار: بيحمّل'};
+function usdRead(T) {
+  const k = USDK.h1 && T ? USDK.h1.filter(x => x.ct <= T) : USDK.h1; if (!k || k.length < 60) return {sc: 0, txt: 'الدولار: بيحمّل'};
   const c = k.map(x => x.c), e20 = ema(c, 20).at(-1), e50 = ema(c, 50).at(-1), ch = c.at(-1) / c.at(-7) - 1;
   if (e20 > e50 && ch > 0) return {sc: 1, txt: 'الدولار ضعيف (اليورو طالع)'};
   if (e20 < e50 && ch < 0) return {sc: -1, txt: 'الدولار قوي (اليورو نازل)'};
   return {sc: 0, txt: 'الدولار مستقر'};
 }
-function marketRead(key, px, k1, c4) {
-  const b4 = c4 ? c4.bias : 'neu', L = levels(k1, px), U = key === 'gold' ? usdRead() : {sc: 0, txt: ''};
+function marketRead(key, px, k1, c4, T) {
+  const b4 = c4 ? c4.bias : 'neu', L = levels(k1, px), U = key === 'gold' ? usdRead(T) : {sc: 0, txt: ''};
   if (!(L.res > px)) L.res = Infinity; if (!(L.sup < px)) L.sup = -Infinity;   // new high or low: nothing in the way
   const sc = (b4 === 'bull' ? 1 : b4 === 'bear' ? -1 : 0) + U.sc;
-  const u = new Date().getUTCHours(), asia = key !== 'btc' && (u >= 22 || u < 7);
+  const u = new Date(T || Date.now()).getUTCHours(), asia = key !== 'btc' && (u >= 22 || u < 7);
   const d = SA[key].d;
   const txt = 'فريم 4 ساعات ' + BN[b4] + (U.txt ? ' · ' + U.txt : '') + ' · ' + (isFinite(L.sup) ? 'دعم ' + f(L.sup, d) : 'مفيش دعم قريب') + ' و' + (isFinite(L.res) ? 'مقاومة ' + f(L.res, d) : 'مفيش مقاومة قريبة') + (asia ? ' · جلسة آسيا: الحركة أهدى' : '');
   return {b4, U, sup: L.sup, res: L.res, sc, txt};
@@ -1331,6 +1331,98 @@ function evalSig(key) {
   VIEW[key] = v;
 }
 const f = (n, d) => fmt(n, d);
+/* 14c. One shared answer for every screen: the signal is worked out again from the closed 15-minute candles of the last 14 hours.
+   Same candles in = same signals out, on every phone and on the server, whoever opened the app and when. */
+const openAt = (key, t) => { if (key === 'btc' || key === 'eth') return true; const d = new Date(t), u = d.getUTCHours() + d.getUTCMinutes() / 60, wd = d.getUTCDay(); return !(wd === 6 || (wd === 5 && u >= 22) || (wd === 0 && u < 22)); };
+function gradeSig(rule, key, c1, M, N, fl15, e0, d0, a) {
+  const sg = rule === 'buy' ? 1 : -1, pro = [], con = [];
+  let pts = 0; const add = (n, t) => { pts += n; if (n > 0) pro.push(t); else if (n < 0) con.push(t); };
+  if (c1.bias === (sg > 0 ? 'bull' : 'bear')) add(1, 'فريم الساعة معاها');
+  const b4 = M.b4 === 'bull' ? 1 : M.b4 === 'bear' ? -1 : 0;
+  if (b4 === sg) add(1, 'فريم 4 ساعات معاها'); else if (b4 === -sg) add(-1, 'فريم 4 ساعات ضدها');
+  if (key === 'gold') { if (M.U.sc === sg) add(1, 'الدولار معاها'); else if (M.U.sc === -sg) add(-1, 'الدولار ضدها'); }
+  const nn = N.sc * sg; if (nn >= 1) add(1, 'الأخبار معاها'); else if (nn <= -1.5) add(-2, 'الأخبار ضدها بقوة'); else if (nn <= -1) add(-1, 'الأخبار ضدها');
+  if (fl15 != null) { const ff = sg > 0 ? fl15 : 1 - fl15; if (ff >= 0.55) add(1, (sg > 0 ? 'الشاريين' : 'البائعين') + ' مسيطرين'); else if (ff < 0.45) add(-1, (sg > 0 ? 'البائعين' : 'الشاريين') + ' أقوى'); }
+  const room = sg > 0 ? M.res - e0 : e0 - M.sup;
+  if (room >= 1.2 * d0) add(1, 'فيه مسافة للهدف'); else if (room < 0.8 * d0) add(-1, (sg > 0 ? 'مقاومة ' + f(M.res, a.d) : 'دعم ' + f(M.sup, a.d)) + ' قريب');
+  const GR = {pts, grade: pts >= 3 ? 'قوية' : pts >= 1 ? 'متوسطة' : 'ضعيفة', pro, con};
+  let block = '';
+  if (room < 0.4 * d0) block = 'السعر بيقول ' + (sg > 0 ? 'شراء، بس المقاومة ' + f(M.res, a.d) : 'بيع، بس الدعم ' + f(M.sup, a.d)) + ' لازقة في السعر ومفيش مكان للهدف. استنى ' + (sg > 0 ? 'اختراقها.' : 'كسره.');
+  else if (pts <= -2) block = 'السعر بيقول ' + (sg > 0 ? 'شراء' : 'بيع') + '، بس أغلب القرايات ضدها: ' + con.join('، ') + '.';
+  return {GR, block};
+}
+function replay(key) {
+  const a = SA[key], k = SK[key], px = a.px(), off = a.off(), mul = a.scale ? a.scale() || 1 : 1;
+  const v = {key, px, state: 'load'};
+  if (px == null || off == null || !k['15m'] || !k['1h']) return v;
+  const raw15 = shift(k['15m'], off, mul), now = Date.now(), k15 = raw15.filter(c => c.ct < now), k1 = closed(shift(k['1h'], off, mul)), k4 = k['4h'] ? closed(shift(k['4h'], off, mul)) : [];
+  const live = raw15.find(c => c.ct >= now), n = k15.length;
+  if (n < 80) return v;
+  const start = Math.max(70, n - 56), hist = [];
+  let s = null, last = null;
+  const close = (why, out, T) => { const pl = s.side === 'buy' ? out - s.entry : s.entry - out; hist.unshift({id: s.id, side: s.side, entry: s.entry, out, pl, why, t: T}); s = null; };
+  const hits = (hi, lo, T) => { // stop first (careful), then targets
+    const up = s.side === 'buy';
+    if (up ? lo <= s.sl : hi >= s.sl) { close(s.be ? 'اتقفلت على الدخول بعد الهدف الأول' : 'ضربت وقف الخسارة', s.sl, T); return; }
+    if (!s.be && (up ? hi >= s.tp1 : lo <= s.tp1)) { s.be = true; s.sl = s.entry; s.tp1hit = T; }
+    if (up ? hi >= s.tp2 : lo <= s.tp2) close('ضربت الهدف التاني', s.tp2, T);
+  };
+  for (let i = start; i < n; i++) {
+    const bar = k15[i], T = bar.ct, sub15 = k15.slice(0, i + 1);
+    const c15 = analyze(sub15.map(c => ({...c})), bar.c);
+    const s1 = k1.filter(c => c.ct <= T), c1 = s1.length >= 60 ? analyze(s1.map(c => ({...c})), s1.at(-1).c) : null;
+    if (!c15 || !c1) continue;
+    const s4 = k4.filter(c => c.ct <= T), c4 = s4.length >= 60 ? analyze(s4.map(c => ({...c})), s4.at(-1).c) : null;
+    if (s) hits(bar.h, bar.l, T);
+    let rule = 'wait';
+    if (c15.sc >= 2 && c1.bias !== 'bear' && c15.r < 75) rule = 'buy';
+    else if (c15.sc <= -2 && c1.bias !== 'bull' && c15.r > 25) rule = 'sell';
+    const prule = rule, A = c15.A, fl15 = flowOf(sub15), M = marketRead(key, bar.c, s1, c4, T), N = newsRead(key, T);
+    const e0 = bar.c, d0 = Math.max(1.5 * A, e0 * (key === 'eur' ? 0.0012 : 0.0015));
+    let block = '', GR = null;
+    if (rule !== 'wait') { const g = gradeSig(rule, key, c1, M, N, fl15, e0, d0, a); GR = g.GR; block = g.block; }
+    if (block) rule = 'wait';
+    if (s) {
+      const gain = s.side === 'buy' ? bar.c - s.entry : s.entry - bar.c, risk = Math.abs(s.tp1 - s.entry) || 1;
+      if ((s.side === 'buy' && prule === 'sell') || (s.side === 'sell' && prule === 'buy')) close('الاتجاه اتعكس', bar.c, T);
+      else if (T - s.t >= 120 * 60000) close('خلص وقتها: ساعتين ومكملتش للهدف', bar.c, T);
+      else if (!s.be && T - s.t >= 45 * 60000 && prule === 'wait' && gain < 0.25 * risk) close('السوق هدي ومفيش حركة، فاتقفلت بدري', bar.c, T);
+    }
+    if (!s && rule !== 'wait' && openAt(key, T) && !(hist[0] && hist[0].t === T)) {
+      const up = rule === 'buy', d = d0;
+      let tp2 = up ? e0 + 2 * d : e0 - 2 * d;
+      if (up && M.res > e0 + 1.2 * d && M.res < tp2) tp2 = M.res - 0.1 * A;
+      if (!up && M.sup < e0 - 1.2 * d && M.sup > tp2) tp2 = M.sup + 0.1 * A;
+      s = {id: key + ':' + T, side: rule, entry: e0, sl: up ? e0 - d : e0 + d, tp1: up ? e0 + d : e0 - d, tp2, t: T, bar: T, why: c15.why.slice(0, 3), h1: c1.bias, conf: GR.grade, pts: GR.pts, pro: GR.pro, con: GR.con};
+    }
+    last = {c15, c1, M, N, fl15, rule, prule, block, A, T};
+  }
+  if (!last) return v;
+  if (s) hits(Math.max(px, live ? live.h : px), Math.min(px, live ? live.l : px), now);
+  const mkt = a.open(), lastBars = k15.slice(-8);
+  const hi = Math.max(...lastBars.map(c => c.h)), lo = Math.min(...lastBars.map(c => c.l));
+  const st8 = s ? s.side : (mkt ? 'wait' : 'closed');
+  Object.assign(v, {state: st8, s, A: last.A, c15: last.c15, c1: last.c1, hi, lo, rule: last.rule, prule: last.prule, block: s ? '' : last.block, M: last.M, N: last.N, fl15: last.fl15, hist: hist.slice(0, 6)});
+  return v;
+}
+function sigEvents(key, v) { // what changed since this device (or the server) last looked: new signal, first target, result
+  const a = SA[key], out = [];
+  if (!v || v.state === 'load') return out;
+  let seen = null; try { seen = JSON.parse(localStorage.getItem('kz_seen_' + key)); } catch (e) {}
+  const now = Date.now(), fresh = t => now - t < 30 * 60000;
+  const cur = {id: v.s ? v.s.id : null, be: !!(v.s && v.s.be), done: (v.hist || []).map(h => h.id)};
+  if (seen) {
+    if (v.s && v.s.id !== seen.id && fresh(v.s.t)) { const s = v.s, up = s.side === 'buy';
+      out.push(['توصية جديدة (' + s.conf + '): ' + (up ? 'شراء ' : 'بيع ') + a.ar + ' دلوقتي', 'ادخل قرب ' + f(s.entry, a.d) + ' · الوقف ' + f(s.sl, a.d) + ' · الهدف ' + f(s.tp1, a.d) + ' ثم ' + f(s.tp2, a.d), s.side, 'sig-' + key]); }
+    if (v.s && v.s.be && !(seen.id === v.s.id && seen.be)) out.push([a.ar + ': الهدف الأول اتضرب', 'خد جزء من الربح. الوقف بقى على سعر الدخول ' + f(v.s.entry, a.d) + '.', 'buy', 'tp1-' + key]);
+    for (const h of (v.hist || [])) if (!(seen.done || []).includes(h.id) && fresh(h.t)) {
+      const amt = key === 'eur' ? (h.pl >= 0 ? '+' : '') + (h.pl * 10000).toFixed(1) + ' نقطة' : (h.pl >= 0 ? '+' : '') + fmt(h.pl, a.d) + '$';
+      out.push([a.ar + (h.pl > 0 ? ': الصفقة كسبت' : h.pl < 0 ? ': الصفقة خسرت' : ': الصفقة اتقفلت على الدخول'), h.why + ' · ' + amt, h.pl > 0 ? 'buy' : h.pl < 0 ? 'sell' : '', 'res-' + key]);
+    }
+  }
+  try { localStorage.setItem('kz_seen_' + key, JSON.stringify(cur)); } catch (e) {}
+  return out;
+}
 function waitWhy(v, d) {
   if (v.block) return v.block;
   const b15 = v.c15.bias, b1 = v.c1.bias, r = v.c15.r;
@@ -1373,7 +1465,7 @@ function renderSig(key) {
     readsH(v, d) +
     '<div class="sfoot"><span>اتطلعت ' + cairoHM(s.t) + ' · فريم 15 دقيقة · باقي لها ' + Math.max(0, Math.round((s.t + 120 * 60000 - Date.now()) / 60000)) + ' دقيقة</span>' + (s.conf ? '<span>ثقة الإشارة: ' + s.conf + '</span>' : '') + '</div>' + histH;
 }
-let sigLoop = function () { for (const k of ['gold', 'eur', 'btc', 'eth']) { try { evalSig(k); renderSig(k); } catch (e) {} } };
+let sigLoop = function () { for (const k of ['gold', 'eur', 'btc', 'eth']) { try { const v = replay(k); VIEW[k] = v; for (const e of sigEvents(k, v)) alertMe(...e); renderSig(k); } catch (e) {} } };
 setInterval(() => sigLoop(), 1000);
 
 /* 15. Alerts: in-app banner + sound + phone notification (signals, close now, trade result, big news) */
@@ -1423,6 +1515,7 @@ paintAlertBtn();
 /* 16. Shared signals + phone alerts when the app is closed (kaseeb-alerts on Supabase).
    When the server is running, every device shows the same signals from it and the phone gets a push for each event.
    If the server is not set up or stops, the site goes back to working out the signals on this device. */
+let SNEWS = null;              // the server's news list, so every screen reads the same headlines
 const SRV = {};                // latest shared view per asset, from the server
 const SEEN_EV = {};            // last event shown as a banner, per asset
 const srvOn = k => SRV[k] && Date.now() - SRV[k].t < 150000;
@@ -1459,16 +1552,13 @@ async function savePush(quiet) {   // subscribe this phone or browser to the ser
     return AL.push;
   } catch (e) { return false; }
 }
-// use the shared signals when the server is alive
-const sigLocal = sigLoop;
-sigLoop = function () {
-  for (const k of ['gold', 'eur', 'btc', 'eth']) {
-    try {
-      if (srvOn(k)) { const v = SRV[k].view, px = SA[k].px(); VIEW[k] = {...v, px: px != null ? px : v.px}; renderSig(k); }
-      else { evalSig(k); renderSig(k); }
-    } catch (e) {}
-  }
-};
+// every screen works the signals out from the same candles; from the server it also takes the same gold pin, euro scale and news
+const engOn = () => SRV.__engine && Date.now() - SRV.__engine.t < 150000 && SRV.__engine.view;
+const goldOffLocal = SA.gold.off, eurScaleLocal = SA.eur.scale, eurOffLocal = SA.eur.off;
+SA.gold.off = () => { const e = engOn(); return e && e.goff != null ? e.goff : goldOffLocal(); };
+SA.eur.scale = () => { const e = engOn(); return e && e.ek ? e.ek : eurScaleLocal(); };
+SA.eur.off = () => { const e = engOn(); return e && e.ek ? 0 : eurOffLocal(); };
+setInterval(() => { const e = engOn(); SNEWS = e && e.news && e.news.length ? e.news : null; }, 2000);
 // news banner from the server, and no double phone alert while the server sends pushes
 const alertLocal = alertMe;
 alertMe = function (title, body, tone, tag) {
