@@ -341,6 +341,14 @@ main>section.show{display:block;animation:tabin .35s ease}
 @keyframes tabin{from{opacity:0;transform:translateY(8px)}}
 section.band{padding-block:clamp(28px,4vw,56px)}
 .scard,.indcard{border:1px solid var(--hair)}
+
+.grade{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font:700 14px Alexandria,"IBM Plex Sans Arabic",sans-serif}
+.grade i{font-style:normal;letter-spacing:2px}
+.grade.g3{background:var(--foil);color:#1a1206;box-shadow:0 8px 24px -10px rgba(236,208,138,.7)}
+.grade.g2{background:rgba(224,185,95,.14);color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(224,185,95,.35)}
+.grade.g1{background:rgba(255,255,255,.05);color:var(--mut);box-shadow:inset 0 0 0 1px var(--hair)}
+.scard:has(.g3){box-shadow:0 0 0 1px rgba(236,208,138,.55),0 30px 60px -30px rgba(236,208,138,.25)}
+.now.pc b.up{color:var(--up)}.now.pc b.dn{color:var(--dn)}
 </style>
 </head>
 <body>
@@ -913,7 +921,7 @@ $('instX').onclick = () => { $('instBar').hidden = true; try { localStorage.setI
 window.addEventListener('appinstalled', () => { $('instBar').hidden = true; });
 if (!standalone && !isIOS) setTimeout(showInst, 4000);
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(r => setInterval(() => r.update().catch(() => {}), 300000)).catch(() => {});
-const APP_V = 'kaseeb-10';   // every device checks for a newer version and reloads, so all screens stay the same
+const APP_V = 'kaseeb-11';   // every device checks for a newer version and reloads, so all screens stay the same
 async function verCheck() { try { const t = await (await fetch('./index.html', {cache: 'no-store'})).text(); const m = t.match(/const APP_V = '([^']+)'/); if (m && m[1] !== APP_V && !document.querySelector('input:focus,textarea:focus')) location.reload(); } catch (e) {} }
 if (location.protocol === 'https:') { setInterval(verCheck, 180000); document.addEventListener('visibilitychange', () => { if (!document.hidden) verCheck(); }); }
 
@@ -1258,25 +1266,30 @@ function evalSig(key) {
   if (!c15 || !c1) { VIEW[key] = v; return; }
   const A = c15.A, barT = k15.at(-1).ct;
   let rule = 'wait';
-  if (c15.sc >= 2 && c1.sc >= 1 && c15.r < 72) rule = 'buy';
-  else if (c15.sc <= -2 && c1.sc <= -1 && c15.r > 28) rule = 'sell';
+  if (c15.sc >= 2 && c1.bias !== 'bear' && c15.r < 75) rule = 'buy';        // the 1-hour only has to not be against
+  else if (c15.sc <= -2 && c1.bias !== 'bull' && c15.r > 25) rule = 'sell';
   const prule = rule;
   const fl15 = flowOf(k15);
   const k4 = k['4h'] ? closed(shift(k['4h'], off, mul)) : null;
   const c4 = k4 && k4.length >= 60 ? analyze(k4.map(c => ({...c})), k4.at(-1).c) : null;
   const M = marketRead(key, px, k1, c4), N = newsRead(key);
   const e0 = k15.at(-1).c, d0 = Math.max(1.5 * A, e0 * (key === 'eur' ? 0.0012 : 0.0015)), lim = key === 'gold' ? 2 : 1;
-  let block = '';
-  if (rule === 'buy') {
-    if (fl15 != null && fl15 < 0.45) block = 'السعر بيقول شراء، بس البائعين أقوى دلوقتي (الشاريين ' + Math.round(fl15 * 100) + '% بس في آخر 20 شمعة 15 دقيقة).';
-    else if (N.sc <= -1.5) block = 'السعر بيقول شراء، بس الأخبار ضده دلوقتي. ' + N.txt;
-    else if (M.sc <= -lim) block = 'السعر بيقول شراء، بس السوق الكبير ضده (' + M.txt + ').';
-    else if (M.res - e0 < 0.8 * d0) block = 'السعر بيقول شراء، بس المقاومة ' + f(M.res, a.d) + ' قريبة قوي ومفيش مسافة للهدف. استنى اختراقها.';
-  } else if (rule === 'sell') {
-    if (fl15 != null && fl15 > 0.55) block = 'السعر بيقول بيع، بس الشاريين أقوى دلوقتي (' + Math.round(fl15 * 100) + '% في آخر 20 شمعة 15 دقيقة).';
-    else if (N.sc >= 1.5) block = 'السعر بيقول بيع، بس الأخبار ضده دلوقتي. ' + N.txt;
-    else if (M.sc >= lim) block = 'السعر بيقول بيع، بس السوق الكبير ضده (' + M.txt + ').';
-    else if (e0 - M.sup < 0.8 * d0) block = 'السعر بيقول بيع، بس الدعم ' + f(M.sup, a.d) + ' قريب قوي ومفيش مسافة للهدف. استنى كسره.';
+  let block = '', GR = null;
+  if (rule !== 'wait') { // grade the signal: every reading adds or takes points, only a dead-end blocks it
+    const sg = rule === 'buy' ? 1 : -1, pro = [], con = [];
+    let pts = 0; const add = (n, t) => { pts += n; if (n > 0) pro.push(t); else if (n < 0) con.push(t); };
+    if (c1.bias === (sg > 0 ? 'bull' : 'bear')) add(1, 'فريم الساعة معاها');
+    const b4 = M.b4 === 'bull' ? 1 : M.b4 === 'bear' ? -1 : 0;
+    if (b4 === sg) add(1, 'فريم 4 ساعات معاها'); else if (b4 === -sg) add(-1, 'فريم 4 ساعات ضدها');
+    if (key === 'gold') { if (M.U.sc === sg) add(1, 'الدولار معاها'); else if (M.U.sc === -sg) add(-1, 'الدولار ضدها'); }
+    const nn = N.sc * sg; if (nn >= 1) add(1, 'الأخبار معاها'); else if (nn <= -1.5) add(-2, 'الأخبار ضدها بقوة'); else if (nn <= -1) add(-1, 'الأخبار ضدها');
+    if (fl15 != null) { const ff = sg > 0 ? fl15 : 1 - fl15; if (ff >= 0.55) add(1, (sg > 0 ? 'الشاريين' : 'البائعين') + ' مسيطرين'); else if (ff < 0.45) add(-1, (sg > 0 ? 'البائعين' : 'الشاريين') + ' أقوى'); }
+    const room = sg > 0 ? M.res - e0 : e0 - M.sup;
+    if (room >= 1.2 * d0) add(1, 'فيه مسافة للهدف'); else if (room < 0.8 * d0) add(-1, (sg > 0 ? 'مقاومة ' + f(M.res, a.d) : 'دعم ' + f(M.sup, a.d)) + ' قريب');
+    const grade = pts >= 3 ? 'قوية' : pts >= 1 ? 'متوسطة' : 'ضعيفة';
+    GR = {pts, grade, pro, con};
+    if (room < 0.4 * d0) block = 'السعر بيقول ' + (sg > 0 ? 'شراء، بس المقاومة ' + f(M.res, a.d) : 'بيع، بس الدعم ' + f(M.sup, a.d)) + ' لازقة في السعر ومفيش مكان للهدف. استنى ' + (sg > 0 ? 'اختراقها.' : 'كسره.');
+    else if (pts <= -2) block = 'السعر بيقول ' + (sg > 0 ? 'شراء' : 'بيع') + '، بس أغلب القرايات ضدها: ' + con.join('، ') + '.';
   }
   if (block) rule = 'wait';
   let s = SIGS[key];
@@ -1297,6 +1310,11 @@ function evalSig(key) {
     }
     s = SIGS[key];
     if (s && s.exit && Date.now() - s.exit.t > 15 * 60000) { closeSig(key, 'اتقفلت لأن السوق قلب', s.exit.px); s = null; }
+    if (s && !s.exit) { // a 15-minute signal lives 2 hours at most, and steps aside early if the move died
+      const age = Date.now() - s.t, gain = s.side === 'buy' ? px - s.entry : s.entry - px, risk = Math.abs(s.entry - (s.be ? s.entry - (s.tp1 - s.entry) : s.sl)) || 1;
+      if (age > 120 * 60000) { closeSig(key, 'خلص وقتها: ساعتين ومكملتش للهدف', px); s = null; }
+      else if (!s.be && age > 45 * 60000 && prule === 'wait' && gain < 0.25 * risk) { closeSig(key, 'السوق هدي ومفيش حركة، فاتقفلت بدري', px); s = null; }
+    }
   }
   let used = null; try { used = +localStorage.getItem('kz_used_' + key); } catch (e) {}
   if (!s && mkt && rule !== 'wait' && used !== barT) { // new signal only on a fresh closed candle
@@ -1304,9 +1322,9 @@ function evalSig(key) {
     let tp2 = up ? e + 2 * d : e - 2 * d;
     if (up && M.res > e + 1.2 * d && M.res < tp2) tp2 = M.res - 0.1 * A;
     if (!up && M.sup < e - 1.2 * d && M.sup > tp2) tp2 = M.sup + 0.1 * A;
-    s = {side: rule, entry: e, sl: up ? e - d : e + d, tp1: up ? e + d : e - d, tp2, t: Date.now(), bar: barT, lastBar: barT, why: c15.why.slice(0, 3), h1: c1.bias, conf: confOf(rule, key, M, N)};
+    s = {side: rule, entry: e, sl: up ? e - d : e + d, tp1: up ? e + d : e - d, tp2, t: Date.now(), bar: barT, lastBar: barT, why: c15.why.slice(0, 3), h1: c1.bias, conf: GR.grade, pts: GR.pts, pro: GR.pro, con: GR.con};
     SIGS[key] = s; sv(key, s); try { localStorage.setItem('kz_used_' + key, String(barT)); } catch (e) {}
-    alertMe('توصية جديدة: ' + (up ? 'شراء ' : 'بيع ') + a.ar + ' دلوقتي', 'ادخل قرب ' + f(e, a.d) + ' · الوقف ' + f(s.sl, a.d) + ' · الهدف ' + f(s.tp1, a.d) + ' ثم ' + f(s.tp2, a.d), rule, 'sig-' + key);
+    alertMe('توصية جديدة (' + GR.grade + '): ' + (up ? 'شراء ' : 'بيع ') + a.ar + ' دلوقتي', 'ادخل قرب ' + f(e, a.d) + ' · الوقف ' + f(s.sl, a.d) + ' · الهدف ' + f(s.tp1, a.d) + ' ثم ' + f(s.tp2, a.d), rule, 'sig-' + key);
   }
   const hi = Math.max(...k15.slice(-8).map(c => c.h)), lo = Math.min(...k15.slice(-8).map(c => c.l));
   Object.assign(v, {state: s ? (s.exit ? 'exit' : s.side) : (mkt ? 'wait' : 'closed'), s, A, c15, c1, hi, lo, rule, prule, block, M, N, fl15});
@@ -1344,13 +1362,16 @@ function renderSig(key) {
   }
   const s = v.s, up = s.side === 'buy', pl = up ? v.px - s.entry : s.entry - v.px;
   const late = (up ? v.px - s.entry : s.entry - v.px) > 0.6 * (Math.abs(s.tp1 - s.entry));
-  let act = v.state === 'exit' ? '<div class="act exit">اقفل دلوقتي: السوق بيقلب</div>' : '<div class="act ' + s.side + '">' + (up ? 'شراء' : 'بيع') + (s.be ? ': خد ربح جزئي' : ' دلوقتي') + '</div>';
+  const gc = s.conf === 'قوية' ? 'g3' : s.conf === 'ضعيفة' ? 'g1' : 'g2', stars = gc === 'g3' ? '★★★' : gc === 'g2' ? '★★☆' : '★☆☆';
+  const badge = s.conf ? '<span class="grade ' + gc + '"><i>' + stars + '</i> توصية ' + s.conf + '</span>' : '';
+  let act = (v.state === 'exit' ? '<div class="act exit">اقفل دلوقتي: السوق بيقلب</div>' : '<div class="act ' + s.side + '">' + (up ? 'شراء' : 'بيع') + (s.be ? ': خد ربح جزئي' : ' دلوقتي') + '</div>') + badge;
+  const pc = (s.pro && s.pro.length ? '<b class="up">معاها:</b> ' + esc(s.pro.join('، ')) : '') + (s.con && s.con.length ? (s.pro && s.pro.length ? ' · ' : '') + '<b class="dn">ضدها:</b> ' + esc(s.con.join('، ')) : '');
   let note = v.state === 'exit' ? (s.exit.why || 'السوق بيقلب ضد الصفقة.') + ' اقفل أو خد اللي كسبته.' : s.be ? 'الهدف الأول اتضرب. خد جزء من الربح، والوقف بقى على سعر الدخول.' : late ? 'السعر بعد عن الدخول. لو لسه مادخلتش، استنى رجوع قرب ' + f(s.entry, d) + '.' : (up ? 'ادخل شراء قرب ' : 'ادخل بيع قرب ') + f(s.entry, d) + '، والوقف والهدف تحت.';
   el.innerHTML = head + act +
     '<div class="lv"><div><span>الدخول</span><b>' + f(s.entry, d) + '</b></div><div class="sl"><span>' + (s.be ? 'الوقف (على الدخول)' : 'وقف الخسارة') + '</span><b>' + f(s.sl, d) + '</b></div><div class="tp"><span>الهدف 1</span><b>' + f(s.tp1, d) + '</b></div><div class="tp"><span>الهدف 2</span><b>' + f(s.tp2, d) + '</b></div></div>' +
-    '<p class="now">' + note + '</p><p class="now">السعر دلوقتي <span class="num">' + f(v.px, d) + '</span> · الصفقة <span class="pl num ' + (pl >= 0 ? 'up' : 'dn') + '">' + u(pl) + '</span>' + (key === 'eur' ? '' : ' للوحدة') + '</p>' +
+    '<p class="now">' + note + '</p>' + (pc ? '<p class="now pc">' + pc + '</p>' : '') + '<p class="now">السعر دلوقتي <span class="num">' + f(v.px, d) + '</span> · الصفقة <span class="pl num ' + (pl >= 0 ? 'up' : 'dn') + '">' + u(pl) + '</span>' + (key === 'eur' ? '' : ' للوحدة') + '</p>' +
     readsH(v, d) +
-    '<div class="sfoot"><span>اتطلعت ' + cairoHM(s.t) + ' · فريم 15 دقيقة</span>' + (s.conf ? '<span>ثقة الإشارة: ' + s.conf + '</span>' : '') + '</div>' + histH;
+    '<div class="sfoot"><span>اتطلعت ' + cairoHM(s.t) + ' · فريم 15 دقيقة · باقي لها ' + Math.max(0, Math.round((s.t + 120 * 60000 - Date.now()) / 60000)) + ' دقيقة</span>' + (s.conf ? '<span>ثقة الإشارة: ' + s.conf + '</span>' : '') + '</div>' + histH;
 }
 let sigLoop = function () { for (const k of ['gold', 'eur', 'btc', 'eth']) { try { evalSig(k); renderSig(k); } catch (e) {} } };
 setInterval(() => sigLoop(), 1000);
