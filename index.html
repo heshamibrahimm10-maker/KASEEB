@@ -199,6 +199,13 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;a
 /* login and desk */
 .gate{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:radial-gradient(120% 90% at 80% 0%,#fbf1d9 0%,#fff 60%)}
 [hidden]{display:none!important}
+.indctl{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.indgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(16px,3vw,32px)}@media(max-width:900px){.indgrid{grid-template-columns:minmax(0,1fr)}}
+.indcard{background:#fff;border-radius:26px;padding:clamp(16px,2.2vw,26px);box-shadow:0 30px 60px -40px rgba(80,58,14,.5),0 0 0 1px rgba(231,220,196,.8)}
+.fhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mut)}.fhead b{font:700 18px Alexandria,'IBM Plex Sans Arabic',sans-serif}
+.fbar{height:14px;border-radius:99px;background:#d23b41;overflow:hidden;margin:10px 0 16px}.fbar i{display:block;height:100%;background:#0b8f57;border-radius:99px 0 0 99px;transition:width .6s}
+.fgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fgrid2 div{background:#fbf8f1;border-radius:14px;padding:10px 12px;display:grid;gap:2px}.fgrid2 span{font-size:12px;color:var(--mut);direction:ltr;text-align:right}.fgrid2 b{font:600 15px Manrope;direction:ltr;text-align:right}
+.indsum{font-size:15px;line-height:1.7;margin:16px 0}.tblwrap{overflow-x:auto}.indtbl{width:100%;border-collapse:collapse;font-size:14px}.indtbl th,.indtbl td{padding:9px 8px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}.indtbl th{font-size:12px;color:var(--mut);font-weight:600}.indtbl small{color:var(--mut)}
+.bull{color:var(--up)}.bear{color:var(--dn)}
 .toasts{position:fixed;z-index:90;top:84px;inset-inline-end:16px;display:grid;gap:10px;width:min(370px,calc(100vw - 32px));pointer-events:none}
 .toast{pointer-events:auto;cursor:pointer;direction:rtl;text-align:right;background:#0d1220;color:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 20px 40px -18px rgba(0,0,0,.5);display:grid;gap:4px;font:14px/1.5 'IBM Plex Sans Arabic',sans-serif;border-inline-start:5px solid var(--gold2);animation:tin .35s ease}
 .toast b{font-size:15px}.toast.buy{border-inline-start-color:#1fbf75}.toast.sell{border-inline-start-color:#ff5a5f}.toast.exit{border-inline-start-color:#ff5a5f;background:#5a0f14}
@@ -350,11 +357,11 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;a
 <header>
  <div class="wrap top">
   <a class="brand" href="#top" aria-label="Kaseeb"><svg><use href="#logo"/></svg><span><b>KASEEB</b><small>GOLD · BITCOIN · FX</small></span></a>
-  <nav aria-label="Sections"><a href="#prices">Prices</a><a href="#signals">Signals</a><a href="#news">News</a><a href="#agent">Agent</a><a href="#chart">Chart</a><a href="#academy">Academy</a></nav>
+  <nav aria-label="Sections"><a href="#prices">Prices</a><a href="#signals">Signals</a><a href="#news">News</a><a href="#agent">Agent</a><a href="#indicators">Indicators</a><a href="#chart">Chart</a><a href="#academy">Academy</a></nav>
   <div class="who" id="who" hidden><span class="wn" id="whoName"></span><span class="wr" id="whoRole"></span><button type="button" id="signOut">Sign out</button></div>
   <button type="button" class="btn line" id="signIn" hidden>Sign in</button>
  </div>
- <div class="mnav" aria-label="Sections"><a href="#prices">Prices</a><a href="#signals">Signals</a><a href="#news">News</a><a href="#agent">Agent</a><a href="#chart">Chart</a><a href="#academy">Academy</a></div>
+ <div class="mnav" aria-label="Sections"><a href="#prices">Prices</a><a href="#signals">Signals</a><a href="#news">News</a><a href="#agent">Agent</a><a href="#indicators">Indicators</a><a href="#chart">Chart</a><a href="#academy">Academy</a></div>
  <div id="newsbar" dir="rtl" role="region" aria-label="Breaking news"><div class="tag"><i></i>عاجل</div><div id="marq"><div class="track" id="track"></div></div></div>
 </header>
 
@@ -478,6 +485,17 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;a
  </div>
 </section>
 
+<section class="band" id="indicators">
+ <div class="wrap ar" dir="rtl">
+  <div class="sh"><div><div class="eyebrow">Indicators</div><h2>المؤشرات</h2><p>قوة الشاريين والبائعين واتجاه السوق دلوقتي، بالمؤشرات اللي التريدرز بيستخدموها في العالم كله.</p></div>
+   <div class="indctl"><div class="seg" id="indAssets"><button aria-pressed="true" data-k="gold">الدهب</button><button aria-pressed="false" data-k="eur">EUR/USD</button><button aria-pressed="false" data-k="btc">BTC</button><button aria-pressed="false" data-k="eth">ETH</button></div>
+   <div class="seg" id="indTfs"><button aria-pressed="false" data-tf="5m">5m</button><button aria-pressed="true" data-tf="15m">15m</button><button aria-pressed="false" data-tf="1h">1H</button><button aria-pressed="false" data-tf="4h">4H</button></div></div></div>
+  <div class="indgrid">
+   <div class="indcard"><div id="indFlow"></div><p class="indsum" id="indSum"></p><div class="tblwrap"><table class="indtbl" id="indTable"></table></div></div>
+   <div class="indcard"><canvas id="indChart" style="width:100%;height:340px;display:block"></canvas></div>
+  </div>
+ </div>
+</section>
 <section class="band chartband" id="chart">
  <div class="wrap">
   <div class="sh"><div><div class="eyebrow">Charts</div><h2>Live chart</h2><p>Same price sources, with RSI and moving averages.</p></div><div class="seg" id="ctabs"><button aria-pressed="true" data-s="gold">Gold</button><button aria-pressed="false" data-s="btc">Bitcoin</button></div></div>
@@ -718,6 +736,11 @@ function analyze(k, px) {
   if (r >= 70) why.push('RSI ' + fmt(r, 0) + ': تشبّع شراء'); else if (r <= 30) why.push('RSI ' + fmt(r, 0) + ': تشبّع بيع'); else why.push('RSI ' + fmt(r, 0));
   const bias = sc >= 2 ? 'bull' : sc <= -2 ? 'bear' : 'neu';
   return {px, e20, e50, e200, r, A, sup: L.sup, res: L.res, sc, bias, why, above200: px > e200};
+}
+function flowOf(k, n = 20) {   // share of volume bought at the ask (taker buys) over the last n candles
+  const s = k.slice(-n); let v = 0, b = 0;
+  for (const c of s) { if (c.v > 0) { v += c.v; b += c.tb || 0; } }
+  return v > 0 ? b / v : null;
 }
 /* 7. Agent and board */
 const BN = {bull: 'صاعد', bear: 'هابط', neu: 'محايد'};
@@ -1057,7 +1080,7 @@ const SK = {gold: {}, btc: {}, eur: {}, eth: {}};
 async function loadSK(key) {
   const a = SA[key];
   for (const tf of ['5m', '15m', '1h', '4h']) {
-    try { const j = await api('/api/v3/klines?symbol=' + a.sym + '&interval=' + tf + '&limit=' + (tf === '1h' ? 300 : 200)); SK[key][tf] = j.map(x => ({t: x[0], o: +x[1], h: +x[2], l: +x[3], c: +x[4], ct: x[6]})); } catch (e) {}
+    try { const j = await api('/api/v3/klines?symbol=' + a.sym + '&interval=' + tf + '&limit=' + (tf === '1h' ? 300 : 200)); SK[key][tf] = j.map(x => ({t: x[0], o: +x[1], h: +x[2], l: +x[3], c: +x[4], ct: x[6], v: +x[5], tb: +x[9]})); } catch (e) {}
   }
 }
 function loadSigData() { loadSK('gold'); loadSK('btc'); loadSK('eur'); loadSK('eth'); loadUsd(); }
@@ -1066,7 +1089,7 @@ async function loadUsd() { // EUR/USD 1h as the live dollar gauge: euro up = dol
   try { const j = await api('/api/v3/klines?symbol=EURUSDT&interval=1h&limit=120'); USDK.h1 = j.map(x => ({c: +x[4], ct: x[6]})).filter(c => c.ct < Date.now()); } catch (e) {}
 }
 loadSigData(); setInterval(loadSigData, 30000);
-const shift = (k, o, m = 1) => k.map(c => ({t: c.t, ct: c.ct, o: (c.o + o) * m, h: (c.h + o) * m, l: (c.l + o) * m, c: (c.c + o) * m}));
+const shift = (k, o, m = 1) => k.map(c => ({t: c.t, ct: c.ct, v: c.v, tb: c.tb, o: (c.o + o) * m, h: (c.h + o) * m, l: (c.l + o) * m, c: (c.c + o) * m}));
 const closed = k => k.filter(c => c.ct < Date.now());
 const ld = key => { try { return JSON.parse(localStorage.getItem('kz_sig_' + key)) || null; } catch (e) { return null; } };
 const sv = (key, v) => { try { localStorage.setItem('kz_sig_' + key, JSON.stringify(v)); } catch (e) {} };
@@ -1170,17 +1193,20 @@ function evalSig(key) {
   if (c15.sc >= 2 && c1.sc >= 1 && c15.r < 72) rule = 'buy';
   else if (c15.sc <= -2 && c1.sc <= -1 && c15.r > 28) rule = 'sell';
   const prule = rule;
+  const fl15 = flowOf(k15);
   const k4 = k['4h'] ? closed(shift(k['4h'], off, mul)) : null;
   const c4 = k4 && k4.length >= 60 ? analyze(k4.map(c => ({...c})), k4.at(-1).c) : null;
   const M = marketRead(key, px, k1, c4), N = newsRead(key);
   const e0 = k15.at(-1).c, d0 = Math.max(1.5 * A, e0 * (key === 'eur' ? 0.0012 : 0.0015)), lim = key === 'gold' ? 2 : 1;
   let block = '';
   if (rule === 'buy') {
-    if (N.sc <= -1.5) block = 'السعر بيقول شراء، بس الأخبار ضده دلوقتي. ' + N.txt;
+    if (fl15 != null && fl15 < 0.45) block = 'السعر بيقول شراء، بس البائعين أقوى دلوقتي (الشاريين ' + Math.round(fl15 * 100) + '% بس في آخر 20 شمعة 15 دقيقة).';
+    else if (N.sc <= -1.5) block = 'السعر بيقول شراء، بس الأخبار ضده دلوقتي. ' + N.txt;
     else if (M.sc <= -lim) block = 'السعر بيقول شراء، بس السوق الكبير ضده (' + M.txt + ').';
     else if (M.res - e0 < 0.8 * d0) block = 'السعر بيقول شراء، بس المقاومة ' + f(M.res, a.d) + ' قريبة قوي ومفيش مسافة للهدف. استنى اختراقها.';
   } else if (rule === 'sell') {
-    if (N.sc >= 1.5) block = 'السعر بيقول بيع، بس الأخبار ضده دلوقتي. ' + N.txt;
+    if (fl15 != null && fl15 > 0.55) block = 'السعر بيقول بيع، بس الشاريين أقوى دلوقتي (' + Math.round(fl15 * 100) + '% في آخر 20 شمعة 15 دقيقة).';
+    else if (N.sc >= 1.5) block = 'السعر بيقول بيع، بس الأخبار ضده دلوقتي. ' + N.txt;
     else if (M.sc >= lim) block = 'السعر بيقول بيع، بس السوق الكبير ضده (' + M.txt + ').';
     else if (e0 - M.sup < 0.8 * d0) block = 'السعر بيقول بيع، بس الدعم ' + f(M.sup, a.d) + ' قريب قوي ومفيش مسافة للهدف. استنى كسره.';
   }
@@ -1215,7 +1241,7 @@ function evalSig(key) {
     alertMe('توصية جديدة: ' + (up ? 'شراء ' : 'بيع ') + a.ar + ' دلوقتي', 'ادخل قرب ' + f(e, a.d) + ' · الوقف ' + f(s.sl, a.d) + ' · الهدف ' + f(s.tp1, a.d) + ' ثم ' + f(s.tp2, a.d), rule, 'sig-' + key);
   }
   const hi = Math.max(...k15.slice(-8).map(c => c.h)), lo = Math.min(...k15.slice(-8).map(c => c.l));
-  Object.assign(v, {state: s ? (s.exit ? 'exit' : s.side) : (mkt ? 'wait' : 'closed'), s, A, c15, c1, hi, lo, rule, prule, block, M, N});
+  Object.assign(v, {state: s ? (s.exit ? 'exit' : s.side) : (mkt ? 'wait' : 'closed'), s, A, c15, c1, hi, lo, rule, prule, block, M, N, fl15});
   VIEW[key] = v;
 }
 const f = (n, d) => fmt(n, d);
@@ -1230,13 +1256,13 @@ function waitWhy(v, d) {
 }
 function readsH(v, d) {
   if (!v.M) return '';
-  return '<div class="reads"><div><b>قراية السعر</b><span>فريم 15 دقيقة ' + BN[v.c15.bias] + ' · فريم الساعة ' + BN[v.c1.bias] + ' · RSI ' + f(v.c15.r, 0) + '</span></div>' +
+  return '<div class="reads"><div><b>قراية السعر</b><span>فريم 15 دقيقة ' + BN[v.c15.bias] + ' · فريم الساعة ' + BN[v.c1.bias] + ' · RSI ' + f(v.c15.r, 0) + (v.fl15 != null ? ' · الشاريين ' + Math.round(v.fl15 * 100) + '% والبائعين ' + Math.round((1 - v.fl15) * 100) + '%' : '') + '</span></div>' +
     '<div><b>قراية السوق</b><span>' + esc(v.M.txt) + '</span></div><div><b>قراية الأخبار</b><span>' + esc(v.N.txt) + '</span></div></div>';
 }
 function renderSig(key) {
   const a = SA[key], v = VIEW[key], el = $('sc-' + key), d = a.d;
   if (!v) return;
-  const hist = lh(key);
+  const hist = v.hist || lh(key);
   const u = x => key === 'eur' ? (x >= 0 ? '+' : '') + (x * 10000).toFixed(1) + ' نقطة' : (x >= 0 ? '+' : '') + f(x, d) + '$';
   const histH = hist.length ? '<ul class="hist">' + hist.slice(0, 4).map(h => '<li><span>' + (h.side === 'buy' ? 'شراء' : 'بيع') + ' من <span class="num">' + f(h.entry, d) + '</span> · ' + h.why + '</span><b class="num ' + (h.pl >= 0 ? 'w' : 'l') + '">' + u(h.pl) + '</b></li>').join('') + '</ul>' : '';
   const head = '<div class="sch"><h3>' + a.ar + ' <small style="font:600 13px Manrope;color:var(--mut)">' + a.pair + '</small></h3><span class="lp num">' + (v.px != null ? f(v.px, d) : '—') + '</span></div>';
@@ -1258,11 +1284,11 @@ function renderSig(key) {
     readsH(v, d) +
     '<div class="sfoot"><span>اتطلعت ' + cairoHM(s.t) + ' · فريم 15 دقيقة</span>' + (s.conf ? '<span>ثقة الإشارة: ' + s.conf + '</span>' : '') + '</div>' + histH;
 }
-function sigLoop() { for (const k of ['gold', 'eur', 'btc', 'eth']) { try { evalSig(k); renderSig(k); } catch (e) {} } }
-setInterval(sigLoop, 1000);
+let sigLoop = function () { for (const k of ['gold', 'eur', 'btc', 'eth']) { try { evalSig(k); renderSig(k); } catch (e) {} } };
+setInterval(() => sigLoop(), 1000);
 
 /* 15. Alerts: in-app banner + sound + phone notification (signals, close now, trade result, big news) */
-const AL = {on: (() => { try { return localStorage.getItem('kz_alerts') === '1'; } catch (e) { return false; } })(), ctx: null};
+const AL = {push: false, on: (() => { try { return localStorage.getItem('kz_alerts') === '1'; } catch (e) { return false; } })(), ctx: null};
 function beep() {
   try {
     const c = AL.ctx || (AL.ctx = new (window.AudioContext || window.webkitAudioContext)());
@@ -1277,14 +1303,14 @@ function toast(title, body, tone) {
   d.onclick = () => d.remove(); box.prepend(d); setTimeout(() => d.remove(), 25000);
   while (box.children.length > 4) box.lastChild.remove();
 }
-async function alertMe(title, body, tone, tag) {
+let alertMe = async function (title, body, tone, tag) {
   toast(title, body, tone); beep();
   try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
   if (!AL.on || !('Notification' in window) || Notification.permission !== 'granted') return;
   const opt = {body, tag: tag || title, icon: 'icon-192.png', badge: 'icon-192.png', renotify: true, data: {hash: '#signals'}};
   try { const r = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (r) { await r.showNotification(title, opt); return; } } catch (e) {}
   try { new Notification(title, opt); } catch (e) {}
-}
+};
 function paintAlertBtn() {
   const on = AL.on && 'Notification' in window && Notification.permission === 'granted';
   $('alertBtn').textContent = on ? 'التنبيهات شغالة' : 'فعّل التنبيهات';
@@ -1299,10 +1325,168 @@ $('alertBtn').onclick = async () => {
   const p = await Notification.requestPermission();
   AL.on = p === 'granted'; try { localStorage.setItem('kz_alerts', AL.on ? '1' : '0'); } catch (e) {}
   paintAlertBtn();
+  if (AL.on) { savePush(false); }
   if (AL.on) alertMe('التنبيهات اتفعلت', 'هيجيلك تنبيه مع كل توصية جديدة، ووقت ما لازم تقفل، ونتيجة كل صفقة، والأخبار المهمة.', 'buy', 'kz-on');
   else toast('التنبيهات مقفولة', 'اسمح بالتنبيهات للموقع ده من إعدادات المتصفح، وبعدين دوس الزرار تاني.', 'sell');
 };
 paintAlertBtn();
+
+/* 16. Shared signals + phone alerts when the app is closed (kaseeb-alerts on Supabase).
+   When the server is running, every device shows the same signals from it and the phone gets a push for each event.
+   If the server is not set up or stops, the site goes back to working out the signals on this device. */
+const SRV = {};                // latest shared view per asset, from the server
+const SEEN_EV = {};            // last event shown as a banner, per asset
+const srvOn = k => SRV[k] && Date.now() - SRV[k].t < 150000;
+async function loadSrv() {
+  if (!sb) return;
+  try {
+    const {data, error} = await sb.from('srv_state').select('key,view,updated_at');
+    if (error || !data) return;
+    for (const r of data) {
+      const t = Date.parse(r.updated_at), ev = r.view && r.view.ev;
+      SRV[r.key] = {view: r.view, t};
+      if (ev && ev.id) {
+        if (SEEN_EV[r.key] !== undefined && SEEN_EV[r.key] !== ev.id && Date.now() - t < 150000) { toast(ev.title, ev.body, ev.tone); beep(); }
+        SEEN_EV[r.key] = ev.id;
+      }
+    }
+  } catch (e) {}
+}
+setInterval(loadSrv, 5000);
+setTimeout(loadSrv, 1500);
+const b64u = s => { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+async function savePush(quiet) {   // subscribe this phone or browser to the server's push
+  try {
+    if (!sb || !('serviceWorker' in navigator) || !('PushManager' in window) || Notification.permission !== 'granted') return false;
+    const {data} = await sb.from('push_config').select('public_key').eq('id', 1).maybeSingle();
+    if (!data || !data.public_key) { if (!quiet) toast('التنبيهات والتطبيق مقفول', 'هتشتغل أول ما جزء السيرفر على Supabase يتشغل.', 'news'); return false; }
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64u(data.public_key)});
+    const j = sub.toJSON();
+    const {error} = await sb.from('push_subs').upsert({endpoint: j.endpoint, sub: j}, {onConflict: 'endpoint'});
+    AL.push = !error;
+    if (!quiet && AL.push) toast('تمام', 'التنبيهات هتوصلك على الموبايل حتى والتطبيق مقفول.', 'buy');
+    return AL.push;
+  } catch (e) { return false; }
+}
+// use the shared signals when the server is alive
+const sigLocal = sigLoop;
+sigLoop = function () {
+  for (const k of ['gold', 'eur', 'btc', 'eth']) {
+    try {
+      if (srvOn(k)) { const v = SRV[k].view, px = SA[k].px(); VIEW[k] = {...v, px: px != null ? px : v.px}; renderSig(k); }
+      else { evalSig(k); renderSig(k); }
+    } catch (e) {}
+  }
+};
+// news banner from the server, and no double phone alert while the server sends pushes
+const alertLocal = alertMe;
+alertMe = function (title, body, tone, tag) {
+  if (AL.push && srvOn('gold')) { toast(title, body, tone); beep(); return; }
+  return alertLocal(title, body, tone, tag);
+};
+setInterval(() => { if (AL.on && !AL.push) savePush(true); }, 60000);
+setTimeout(() => { if (AL.on) savePush(true); }, 6000);
+
+/* 17. Indicators: buyer vs seller strength and the market's direction, from standard indicators
+   (real buy/sell volume, Wilder's DMI/ADX, Elder Bull/Bear Power, MACD 12-26-9, RSI 14, EMA 20/50/200). */
+function dmi(k, n = 14) {      // Wilder's Directional Movement: +DI, -DI and ADX
+  if (!k || k.length < n * 3) return null;
+  let tr = 0, p = 0, m = 0; const dx = [];
+  for (let i = 1; i < k.length; i++) {
+    const c = k[i], q = k[i - 1], up = c.h - q.h, dn = q.l - c.l;
+    const t = Math.max(c.h - c.l, Math.abs(c.h - q.c), Math.abs(c.l - q.c)), pd = up > dn && up > 0 ? up : 0, md = dn > up && dn > 0 ? dn : 0;
+    if (i <= n) { tr += t; p += pd; m += md; if (i < n) continue; }
+    else { tr = tr - tr / n + t; p = p - p / n + pd; m = m - m / n + md; }
+    const pdi = tr ? 100 * p / tr : 0, mdi = tr ? 100 * m / tr : 0; dx.push({pdi, mdi, dx: pdi + mdi ? 100 * Math.abs(pdi - mdi) / (pdi + mdi) : 0});
+  }
+  if (dx.length < n * 2) return null;
+  let a = dx.slice(0, n).reduce((s, x) => s + x.dx, 0) / n;
+  for (let i = n; i < dx.length; i++) a = (a * (n - 1) + dx[i].dx) / n;
+  const last = dx.at(-1);
+  return {adx: a, pdi: last.pdi, mdi: last.mdi};
+}
+function indOf(k) {            // one timeframe, standard settings
+  if (!k || k.length < 60) return null;
+  const c = k.map(x => x.c), e13 = ema(c, 13).at(-1), e20 = ema(c, 20).at(-1), e50 = ema(c, 50).at(-1), e200 = ema(c, Math.min(200, c.length - 1)).at(-1);
+  const m12 = ema(c, 12), m26 = ema(c, 26), mac = m12.map((x, i) => x - m26[i]), sig = ema(mac, 9), hist = mac.at(-1) - sig.at(-1), histP = mac.at(-2) - sig.at(-2);
+  const last = k.at(-1), D = dmi(k), r = rsi(c), fl = flowOf(k);
+  const bull = last.h - e13, bear = last.l - e13;          // Elder Ray: Bull Power and Bear Power
+  let sc = 0;
+  sc += last.c > e50 ? 1 : -1; sc += e20 > e50 ? 1 : -1; sc += last.c > e200 ? 1 : -1; sc += hist > 0 ? 1 : -1;
+  if (D) sc += D.pdi > D.mdi ? 1 : -1;
+  const dir = sc >= 3 ? 'bull' : sc <= -3 ? 'bear' : 'neu';
+  const str = !D ? '—' : D.adx >= 40 ? 'قوي جدا' : D.adx >= 25 ? 'قوي' : D.adx >= 20 ? 'بيبدأ' : 'ضعيف (السوق عرضي)';
+  return {dir, sc, str, adx: D && D.adx, pdi: D && D.pdi, mdi: D && D.mdi, r, hist, histUp: hist > histP, bull, bear, fl, e20, e50, e200, px: last.c};
+}
+const IND = {key: 'gold', tf: '15m'};
+const TFL = {'5m': '5 دقايق', '15m': '15 دقيقة', '1h': 'ساعة', '4h': '4 ساعات'};
+function indCandles(key, tf) {
+  const a = SA[key], k = SK[key] && SK[key][tf]; if (!k) return null;
+  const off = a.off(), mul = a.scale ? a.scale() || 1 : 1; if (off == null) return null;
+  const s = shift(k, off, mul), px = a.px();
+  if (px != null && s.length) { const l = s[s.length - 1]; l.c = px; l.h = Math.max(l.h, px); l.l = Math.min(l.l, px); }
+  return s;
+}
+const pct = x => x == null ? '—' : Math.round(x * 100) + '%';
+function renderInd() {
+  const key = IND.key, a = SA[key], d = a.d, rows = [];
+  let main = null;
+  for (const tf of ['5m', '15m', '1h', '4h']) {
+    const k = indCandles(key, tf), I = k && indOf(k);
+    if (tf === IND.tf) main = {I, k};
+    rows.push('<tr><td>' + TFL[tf] + '</td>' + (I ? '<td class="' + I.dir + '">' + BN[I.dir] + '</td><td>' + I.str + (I.adx != null ? ' <small>ADX ' + fmt(I.adx, 0) + '</small>' : '') + '</td><td>' + fmt(I.r, 0) + '</td><td class="' + (I.hist > 0 ? 'bull' : 'bear') + '">' + (I.hist > 0 ? 'إيجابي' : 'سلبي') + (I.histUp ? ' ↑' : ' ↓') + '</td><td>' + pct(I.fl) + '</td>' : '<td colspan="5">بيحمّل…</td>') + '</tr>');
+  }
+  $('indTable').innerHTML = '<tr><th>الفريم</th><th>الاتجاه</th><th>قوة الاتجاه</th><th>RSI</th><th>MACD</th><th>الشاريين</th></tr>' + rows.join('');
+  const I = main && main.I;
+  if (!I) { $('indFlow').innerHTML = '<p class="now">بيحمّل…</p>'; return; }
+  const buy = I.fl != null ? I.fl : (I.pdi + I.mdi ? I.pdi / (I.pdi + I.mdi) : 0.5), sell = 1 - buy;
+  const who = buy >= 0.55 ? 'الشاريين مسيطرين' : sell >= 0.55 ? 'البائعين مسيطرين' : 'الشاريين والبائعين متعادلين';
+  $('indFlow').innerHTML =
+    '<div class="fhead"><b class="bull">قوة الشاريين ' + pct(buy) + '</b><span>' + who + '</span><b class="bear">قوة البائعين ' + pct(sell) + '</b></div>' +
+    '<div class="fbar"><i style="width:' + (buy * 100).toFixed(1) + '%"></i></div>' +
+    '<div class="fgrid2">' +
+    '<div><span>+DI / -DI</span><b>' + (I.pdi != null ? fmt(I.pdi, 0) + ' / ' + fmt(I.mdi, 0) : '—') + '</b></div>' +
+    '<div><span>Bull Power</span><b class="' + (I.bull > 0 ? 'bull' : 'bear') + '">' + fmt(I.bull, d) + '</b></div>' +
+    '<div><span>Bear Power</span><b class="' + (I.bear > 0 ? 'bull' : 'bear') + '">' + fmt(I.bear, d) + '</b></div>' +
+    '<div><span>EMA 20 / 50 / 200</span><b>' + fmt(I.e20, d) + ' · ' + fmt(I.e50, d) + ' · ' + fmt(I.e200, d) + '</b></div></div>';
+  const T = ['5m', '15m', '1h', '4h'].map(tf => { const k = indCandles(key, tf); return [tf, k && indOf(k)]; }).filter(x => x[1]);
+  const up = T.filter(x => x[1].dir === 'bull').map(x => TFL[x[0]]), dn = T.filter(x => x[1].dir === 'bear').map(x => TFL[x[0]]);
+  const big = T.find(x => x[0] === '4h'), h1 = T.find(x => x[0] === '1h');
+  let sum = a.ar + ': ';
+  if (big && h1 && big[1].dir === h1[1].dir && big[1].dir !== 'neu') sum += 'الاتجاه العام ' + BN[big[1].dir] + ' على الساعة والـ4 ساعات، وقوته ' + big[1].str + '.';
+  else sum += 'مفيش اتجاه عام واضح: ' + (up.length ? 'صاعد على ' + up.join(' و') : '') + (up.length && dn.length ? '، ' : '') + (dn.length ? 'هابط على ' + dn.join(' و') : '') + (up.length || dn.length ? '.' : 'كل الفريمات عرضية.');
+  if (I.r >= 70) sum += ' RSI فوق 70 على فريم ' + TFL[IND.tf] + ': تشبع شراء.'; else if (I.r <= 30) sum += ' RSI تحت 30 على فريم ' + TFL[IND.tf] + ': تشبع بيع.';
+  $('indSum').textContent = sum;
+  drawInd(main.k, d);
+}
+function drawInd(k, d) {
+  const cv = $('indChart'), W = cv.clientWidth || 600, Hh = 340, dpr = window.devicePixelRatio || 1;
+  cv.width = W * dpr; cv.height = Hh * dpr; const g = cv.getContext && cv.getContext('2d'); if (!g || !k) return;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, Hh);
+  const n = Math.min(80, k.length), s = k.slice(-n), c = k.map(x => x.c), e20 = ema(c, 20).slice(-n), e50 = ema(c, 50).slice(-n);
+  const padR = 70, pw = W - padR, ph = 230, vy = 250, vh = 80;
+  const hi = Math.max(...s.map(x => x.h), ...e20, ...e50), lo = Math.min(...s.map(x => x.l), ...e20, ...e50), rg = hi - lo || 1;
+  const y = p => 10 + (hi - p) / rg * (ph - 20), bw = pw / n;
+  g.strokeStyle = '#ece3cf'; g.lineWidth = 1; g.font = '11px Manrope, sans-serif'; g.fillStyle = '#6b6f7a';
+  for (let i = 0; i <= 4; i++) { const p = lo + rg * i / 4, yy = y(p); g.beginPath(); g.moveTo(0, yy); g.lineTo(pw, yy); g.stroke(); g.fillText(fmt(p, d), pw + 6, yy + 4); }
+  s.forEach((x, i) => { const cx = i * bw + bw / 2, up = x.c >= x.o; g.strokeStyle = g.fillStyle = up ? '#0b8f57' : '#d23b41';
+    g.beginPath(); g.moveTo(cx, y(x.h)); g.lineTo(cx, y(x.l)); g.stroke();
+    const t = y(Math.max(x.o, x.c)), b = y(Math.min(x.o, x.c)); g.fillRect(cx - bw * 0.35, t, bw * 0.7, Math.max(1, b - t)); });
+  const line = (a, col) => { g.strokeStyle = col; g.lineWidth = 1.6; g.beginPath(); a.forEach((v, i) => { const xx = i * bw + bw / 2; i ? g.lineTo(xx, y(v)) : g.moveTo(xx, y(v)); }); g.stroke(); g.lineWidth = 1; };
+  line(e20, '#b8862b'); line(e50, '#1f2a44');
+  const lp = s.at(-1).c; g.fillStyle = '#0d1220'; g.fillRect(pw + 2, y(lp) - 9, padR - 4, 18); g.fillStyle = '#fff'; g.fillText(fmt(lp, d), pw + 6, y(lp) + 4);
+  const mv = Math.max(...s.map(x => x.v || 0)) || 1;   // buy volume (green) over sell volume (red)
+  s.forEach((x, i) => { if (!(x.v > 0)) return; const cx = i * bw + bw * 0.15, w = bw * 0.7, bh = x.v / mv * vh, bb = (x.tb || 0) / x.v * bh;
+    g.fillStyle = 'rgba(11,143,87,.75)'; g.fillRect(cx, vy + vh - bb, w, bb); g.fillStyle = 'rgba(210,59,65,.7)'; g.fillRect(cx, vy + vh - bh, w, bh - bb); });
+  g.fillStyle = '#6b6f7a'; g.fillText('EMA 20', 8, 16); g.fillStyle = '#b8862b'; g.fillRect(52, 10, 14, 3); g.fillStyle = '#6b6f7a'; g.fillText('EMA 50', 76, 16); g.fillStyle = '#1f2a44'; g.fillRect(120, 10, 14, 3);
+  g.fillStyle = '#6b6f7a'; g.fillText('Buy / Sell volume', 8, vy + 10);
+}
+$('indAssets').onclick = e => { const b = e.target.closest('button'); if (!b) return; IND.key = b.dataset.k; for (const x of $('indAssets').children) x.setAttribute('aria-pressed', x === b); renderInd(); };
+$('indTfs').onclick = e => { const b = e.target.closest('button'); if (!b) return; IND.tf = b.dataset.tf; for (const x of $('indTfs').children) x.setAttribute('aria-pressed', x === b); renderInd(); };
+setInterval(() => { try { renderInd(); } catch (e) {} }, 2000);
+setTimeout(() => { try { renderInd(); } catch (e) {} }, 2500);
 
 connect();
 loadAll();
